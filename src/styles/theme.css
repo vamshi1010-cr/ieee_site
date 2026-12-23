@@ -1,0 +1,31 @@
+/* 2026-27 dark theme. Selectors start with body so they beat component CSS. */
+body{background:#06122b;color:#d5dff2}
+body .homepage,body .sp,body .hp-about,body .hp-team,body .sp__body{background:#06122b;color:#d5dff2}
+body .hp-societies,body .hp-events,body .sp__section--gray{background:#0a1a3a}
+body .hp-heading,body .sp__heading,body .team-group__label,body .society-card__name{font-family:'Space Grotesk',var(--font-sans);color:#f4f7ff}
+body .hp-body,body .hp-subheading,body .sp__description,body .sp__subtext{color:#b4c2df}
+body .hp-overline,body .sp__overline{color:#4cc3ff}
+body .society-card,body .team-card,body .sp-leader-card,body .sp-member{background:#0f2248;border:1px solid #1f386b}
+body .society-card{--c:#4cc3ff}
+body .society-card[href*="circuits"]{--c:#2fbf71}
+body .society-card[href*="computer-s"]{--c:#f5a623}
+body .society-card[href*="education"],body .society-card[href*="aerospace"]{--c:#ff7a2f}
+body .society-card[href*="power"]{--c:#8bc34a}
+body .society-card[href*="robotics"]{--c:#e0527a}
+body .society-card[href*="women"]{--c:#b56ae0}
+body .society-card[href*="nano"]{--c:#7c83ff}
+body .society-card:hover{border-color:var(--c)}
+body .society-card__img-wrap{background:#fff;aspect-ratio:16/9;height:auto;border-bottom:4px solid var(--c)}
+body .society-card__img{width:100%;height:100%;object-fit:contain}
+body .society-card__badge{background:var(--c);color:#06122b}
+body .society-card__cta{color:var(--c)}
+body .society-card__desc,body .sp-member-role{color:#b4c2df}
+body .team-grid--executive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1120px;margin:0 auto}
+body .team-card{width:auto;max-width:none}
+body .team-card__img-wrap,body .sp-leader-img-wrap{background:linear-gradient(160deg,#00629b,#0f2248);aspect-ratio:4/5;height:auto;width:100%;border-radius:0}
+body .team-card__img,body .sp-leader-img{width:100%;height:100%;object-fit:contain;object-position:bottom;border-radius:0}
+body .team-card__name,body .sp-leader-name,body .sp-member-name{color:#f4f7ff}
+body .team-card__role,body .sp-leader-role{background:#12366b;color:#8fd8ff;border-color:#1f4d8f}
+@media(min-width:900px){body .team-group:first-child .team-card:nth-child(-n+2){grid-column:span 2}
+body .team-group:first-child .team-card:nth-child(-n+2) .team-card__img-wrap{aspect-ratio:4/3}}
+@media(max-width:899px){body .team-grid--executive{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}}

@@ -2,8 +2,8 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Shifra Alina", position: "Chair", image: "/images/2026/vts-chair.jpg" },
-  { name: "Anusha", position: "Vice Chair", image: "/images/2026/vts-vc.jpg" },
+  { name: "Shifra Alina", position: "Chair", image: "/images/2026/vts-chair.webp" },
+  { name: "Anusha", position: "Vice Chair", image: "/images/2026/vts-vc.webp" },
 ];
 
 const juniorEB = [
