@@ -2,8 +2,8 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Hamsini Yerragudi Venkata", position: "Chair", image: "/images/2026/wie-chair.webp" },
-  { name: "Cheemala Siva Varshitha Reddy", position: "Vice Chair", image: "/images/2026/wie-vc.webp" },
+  { name: "Hamsini Yerragudi Venkata", position: "Chair", image: "/images/2026/wie-chair.jpg" },
+  { name: "Cheemala Siva Varshitha Reddy", position: "Vice Chair", image: "/images/2026/wie-vc.jpg" },
 ];
 
 const juniorEB = [

@@ -8,26 +8,26 @@ import "./TeamCarousel.css";
    To add LinkedIn: set `linkedin` to the profile URL
    ============================================================ */
 const EXECUTIVE = [
-  { name: "Prabhugari Sri Kruthi", role: "Chair", image: "2026/chair.webp" },
-  { name: "Megha Annavarapu", role: "Vice Chair", image: "2026/vice-chair.webp" },
-  { name: "Bathula Vaishnavi Reddy", role: "General Secretary", image: "2026/gen-sec.webp" },
-  { name: "Mahidhar", role: "Joint Secretary", image: "2026/joint-sec.webp" },
-  { name: "Jaidev M", role: "Treasurer", image: "2026/treasurer.webp" },
-  { name: "K Vamshi Chandra Reddy", role: "Technical Head", image: "2026/tech-head.webp", linkedin: "https://linkedin.com/in/vamshi-kohir" },
-  { name: "Vainavi Venkat", role: "Technical Co-Head", image: "2026/tech-cohead.webp" },
-  { name: "Srinivesh Reddy", role: "Design Head", image: "2026/design-head.webp" },
-  { name: "Naralasetty Rohini", role: "PR Head", image: "2026/pr-head.webp" },
-  { name: "Gopthri Yellapragada", role: "PR Co-Head", image: "2026/pr-cohead.webp" },
-  { name: "Vittalreddygari Thanishta Reddy", role: "Documentation Head", image: "2026/doc-head.webp" },
-  { name: "Nareddy Rithisha", role: "Documentation Co-Head", image: "2026/doc-cohead.webp" },
-  { name: "S. Santhoosh Maadhur", role: "Social Media Head", image: "2026/sm-head.webp" },
-  { name: "Yashwanth", role: "Social Media Co-Head", image: "2026/sm-cohead.webp" },
+  { name: "Prabhugari Sri Kruthi", role: "Chair", image: "2026/chair.jpg" },
+  { name: "Megha Annavarapu", role: "Vice Chair", image: "2026/vice-chair.jpg" },
+  { name: "Bathula Vaishnavi Reddy", role: "General Secretary", image: "2026/gen-sec.jpg" },
+  { name: "Mahidhar", role: "Joint Secretary", image: "2026/joint-sec.jpg" },
+  { name: "Jaidev M", role: "Treasurer", image: "2026/treasurer.jpg" },
+  { name: "K Vamshi Chandra Reddy", role: "Technical Head", image: "2026/tech-head.jpg", linkedin: "https://linkedin.com/in/vamshi-kohir" },
+  { name: "Vainavi Venkat", role: "Technical Co-Head", image: "2026/tech-cohead.jpg" },
+  { name: "Srinivesh Reddy", role: "Design Head", image: "2026/design-head.jpg" },
+  { name: "Naralasetty Rohini", role: "PR Head", image: "2026/pr-head.jpg" },
+  { name: "Gopthri Yellapragada", role: "PR Co-Head", image: "2026/pr-cohead.jpg" },
+  { name: "Vittalreddygari Thanishta Reddy", role: "Documentation Head", image: "2026/doc-head.jpg" },
+  { name: "Nareddy Rithisha", role: "Documentation Co-Head", image: "2026/doc-cohead.jpg" },
+  { name: "S. Santhoosh Maadhur", role: "Social Media Head", image: "2026/sm-head.jpg" },
+  { name: "Yashwanth", role: "Social Media Co-Head", image: "2026/sm-cohead.jpg" },
 ];
 
 const ADVISORS = [
-  { name: "Hamsini Yerragudi Venkata", role: "Senior Advisor Chair", image: "2026/adv-hamsini.webp" },
-  { name: "Vishal Badri", role: "Senior Advisor Vice Chair", image: "2026/adv-vishal.webp" },
-  { name: "Tanvi Bejadi", role: "Senior Advisor Vice Chair", image: "2026/adv-tanvi.webp" },
+  { name: "Hamsini Yerragudi Venkata", role: "Senior Advisor Chair", image: "2026/adv-hamsini.jpg" },
+  { name: "Vishal Badri", role: "Senior Advisor Vice Chair", image: "2026/adv-vishal.jpg" },
+  { name: "Tanvi Bejadi", role: "Senior Advisor Vice Chair", image: "2026/adv-tanvi.jpg" },
 ];
 
 
