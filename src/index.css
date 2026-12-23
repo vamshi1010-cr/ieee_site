@@ -38,6 +38,18 @@ body {
   color: #fff;
   background: var(--bg);
   overflow-x: clip;
+  /* Dragging spins the 3D objects, so it must not highlight text on the way. */
+  user-select: none;
+}
+/* Longer reading text can still be selected and copied. */
+input,
+textarea,
+.sheet p,
+.sheet dd,
+.names,
+.ev__info p,
+.footer__links a {
+  user-select: text;
 }
 html[data-tone="dark"] body {
   color: var(--ink);

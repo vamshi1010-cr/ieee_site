@@ -1,91 +1,80 @@
 /* Background music plus one soft note per stop.
-   Music: put a track at public/audio/theme.mp3. Without it the notes still play.
-   The notes use E major pentatonic, so the track should be in E major too. */
+   The track is 96 BPM in B flat major. It plays from the start once, then repeats between LOOP.from
+   and LOOP.to, two moments that match on the beat. A new track needs new LOOP times, in seconds,
+   and NOTES in its own key. */
 const TRACK = "/audio/theme.mp3";
-const MUSIC_VOLUME = 0.5;
-const CROSSFADE = 4;
-const STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33, 36];
+const LOOP = { from: 55, to: 135 };
+const MUSIC_VOLUME = 0.55;
+/* B flat major pentatonic, as steps above F. */
+const LOWEST_NOTE = 174.61;
+const NOTES = [0, 2, 5, 7, 9, 12, 14, 17, 19, 21, 24, 26, 29, 31, 33, 36];
+const OPEN = 16000;
+const MUFFLED = 520;
 
 let audio = null;
 let filter = null;
-let decks = [];
+let recording = null;
 
-/* Two players take turns, overlapping by a few seconds, so the loop has no gap. */
-function makeDeck() {
-  const player = new Audio(TRACK);
-  player.preload = "auto";
-  const gain = audio.createGain();
-  gain.gain.value = 0;
-  audio.createMediaElementSource(player).connect(gain).connect(filter);
-  return { player, gain };
+/* Download and decode once, on the first press, so visitors who stay silent never pay for it. */
+async function loadTrack() {
+  const response = await fetch(TRACK);
+  if (!response.ok) throw new Error(`Music: ${response.status}`);
+  const data = await response.arrayBuffer();
+  return new OfflineAudioContext(2, 1, 44100).decodeAudioData(data);
 }
 
-function fade({ gain }, to, seconds) {
-  const now = audio.currentTime;
-  gain.gain.cancelScheduledValues(now);
-  gain.gain.setValueAtTime(gain.gain.value, now);
-  gain.gain.linearRampToValueAtTime(to, now + seconds);
-}
-
-function startMusic() {
-  filter = audio.createBiquadFilter();
+async function startMusic(context) {
+  filter = context.createBiquadFilter();
   filter.type = "lowpass";
-  filter.frequency.value = 16000;
-  filter.connect(audio.destination);
-  decks = [makeDeck(), makeDeck()];
-  decks.forEach((deck, i) => {
-    const next = decks[1 - i];
-    let handedOver = false;
-    deck.player.addEventListener("play", () => (handedOver = false));
-    deck.player.addEventListener("timeupdate", () => {
-      const { duration, currentTime, paused } = deck.player;
-      if (handedOver || paused || !audio || !(duration - currentTime < CROSSFADE)) return;
-      handedOver = true;
-      next.player.currentTime = 0;
-      next.player.play().catch(() => {});
-      fade(deck, 0, CROSSFADE);
-      fade(next, MUSIC_VOLUME, CROSSFADE);
-    });
-  });
-  /* Phones only allow players that were started by a tap, so wake both now. */
-  decks[1].player
-    .play()
-    .then(() => decks[1]?.player.pause())
-    .catch(() => {});
-  decks[0].player
-    .play()
-    .then(() => audio && fade(decks[0], MUSIC_VOLUME, 2.5))
-    .catch(() => {});
+  filter.frequency.value = OPEN;
+  const gain = context.createGain();
+  gain.gain.value = 0;
+  filter.connect(gain).connect(context.destination);
+  try {
+    recording ??= loadTrack();
+    const buffer = await recording;
+    if (context !== audio) return; /* switched off again while loading */
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = LOOP.from;
+    source.loopEnd = LOOP.to;
+    source.connect(filter);
+    source.start();
+    gain.gain.setValueAtTime(0, context.currentTime);
+    gain.gain.linearRampToValueAtTime(MUSIC_VOLUME, context.currentTime + 1.5);
+  } catch (error) {
+    recording = null; /* try again on the next press */
+    console.warn(error.message);
+  }
 }
 
 export const sound = {
   toggle() {
     if (audio) {
-      decks.forEach(({ player }) => player.pause());
-      decks = [];
       audio.close();
       audio = null;
       filter = null;
     } else {
       audio = new AudioContext();
-      startMusic();
+      startMusic(audio);
       this.note(0, true);
     }
     return Boolean(audio);
   },
   /* While the menu is open the music sounds as if it were in the next room. */
   muffle(on) {
-    filter?.frequency.setTargetAtTime(on ? 520 : 16000, audio.currentTime, 0.18);
+    filter?.frequency.setTargetAtTime(on ? MUFFLED : OPEN, audio.currentTime, 0.18);
   },
   note(stop, chord = false) {
     if (!audio) return;
     (chord ? [0, 2, 4] : [0]).forEach((offset, i) => {
-      const step = STEPS[Math.min(STEPS.length - 1, (stop % STEPS.length) + offset)];
+      const step = NOTES[Math.min(NOTES.length - 1, (stop % NOTES.length) + offset)];
       const start = audio.currentTime + i * 0.05;
       const osc = audio.createOscillator();
       const gain = audio.createGain();
       osc.type = "triangle";
-      osc.frequency.value = 164.8 * 2 ** (step / 12);
+      osc.frequency.value = LOWEST_NOTE * 2 ** (step / 12);
       gain.gain.setValueAtTime(0.0001, start);
       gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0005, start + 1.5);
