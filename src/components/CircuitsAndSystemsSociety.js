@@ -2,27 +2,21 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Sri Kruthi Prabhugari", position: "Chair",      image: "images/ckts/img1-2025.png" },
-  { name: "KJV Rajesh",            position: "Vice Chair",  image: "images/ckts/img2-2025.png" },
+  { name: "Sanjana", position: "Chair", image: "/images/2026/cas-chair.jpg" },
+  { name: "Jeetha Sri", position: "Vice Chair", image: "/images/2026/cas-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Likita Reddy Chitti",            position: "Design" },
-  { name: "NM Adarsh",                      position: "Design" },
-  { name: "Gagandeep Sai",                  position: "Design" },
-  { name: "Pranavi",                        position: "Documentation" },
-  { name: "Rohith Patel",                   position: "Documentation" },
-  { name: "Veera Bramendra",                position: "Documentation" },
-  { name: "Azmeera Jampanna",               position: "Events & PR" },
-  { name: "Gopthri Yellapragada",           position: "Events & PR" },
-  { name: "Korpole Krishna Karthik Reddy",  position: "Events & PR" },
-  { name: "Malka Sai Hamsini",              position: "Events & PR" },
-  { name: "Ramakanth P.S.K",               position: "Events & PR" },
-  { name: "Vedavrath Mandala",              position: "Events & PR" },
-  { name: "Veturi Bala Sai Datta",          position: "Events & PR" },
-  { name: "Kavarthapu Jaya Venkata Rajesh", position: "Events & PR" },
-  { name: "Krithisha Vuppala",              position: "Social Media" },
-  { name: "Prabhugari Sri Kruthi",          position: "Tech" },
+  { name: "Avula Bindhra" },
+  { name: "Sri Vagdevi Panjagala" },
+  { name: "B Sri Charan Yadav" },
+  { name: "Charan Katkam" },
+  { name: "G Aneesh Krishna" },
+  { name: "Sai Prabhath Reddy" },
+  { name: "Shivansh Ponnala" },
+  { name: "P Rishika" },
+  { name: "Bolly Aaron Sujal" },
+  { name: "Kambham Suma" },
 ];
 
 export default function CircuitsAndSystemsSociety() {

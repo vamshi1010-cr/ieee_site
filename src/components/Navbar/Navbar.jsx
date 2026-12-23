@@ -6,6 +6,9 @@ import { HiOutlineMenuAlt3, HiX, HiChevronDown } from "react-icons/hi";
 import "./Navbar.css";
 
 const SOCIETIES = [
+  { label: "Aerospace and Electronic Systems Society", path: "/aerospace-electronic-systems-society", abbr: "AESS" },
+  { label: "Communications Society", path: "/communications-society", abbr: "ComSoc" },
+  { label: "Nanotechnology Council", path: "/nanotechnology-council", abbr: "NANO" },
   { label: "Circuits and Systems",    path: "/circuits-systems-society",    abbr: "CAS" },
   { label: "Computer Society",        path: "/computer-society",            abbr: "CS"  },
   { label: "Education Society",       path: "/education-society",           abbr: "ES"  },

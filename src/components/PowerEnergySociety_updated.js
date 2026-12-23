@@ -2,21 +2,21 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Raghavendra Badri Vishal B", position: "Chair", image: "images/pes/img0.png" },
-
-  { name: "Srinidhi Ganti", position: "Vice Chair", image: "images/pes/img1.png" },
+  { name: "Sadhika", position: "Chair", image: "/images/2026/pes-chair.jpg" },
+  { name: "Keerthi Sai Varshini Seelam", position: "Vice Chair", image: "/images/2026/pes-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "RS Vaibhav",                        position: "Design" },
-  { name: "Annareddy Vishnu Vardhan Reddy",    position: "Documentation" },
-  { name: "Pavan Haneesh Mattigunta",          position: "Documentation" },
-  { name: "Vulli Sai Vaibhav",                 position: "Documentation" },
-  { name: "Abhinav Aditya Korikana",           position: "Events & PR" },
-  { name: "Riya Kumari",                       position: "Events & PR" },
-  { name: "Vasu Bhukya",                       position: "Events & PR" },
-  { name: "Trivardhan Rachakonda",             position: "Social Media" },
-  { name: "Velidandi Saketh Reddy",            position: "Technical" },
+  { name: "Keerthana Sharon Pasam" },
+  { name: "Jangam Eshwar" },
+  { name: "Mohan Sai Ganesh" },
+  { name: "Mandela Sai Venkata Kaushi" },
+  { name: "Kohana Majumdar" },
+  { name: "G Akshay" },
+  { name: "Nenavath Keerthana" },
+  { name: "Gitta Gunasrikar" },
+  { name: "N Chohan Anirudh Reddy" },
+  { name: "K Rishabh" },
 ];
 
 export default function PowerEnergySociety() {

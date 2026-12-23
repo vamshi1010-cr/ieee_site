@@ -237,6 +237,9 @@ const CreateEventForm = () => {
                   <option value="Power and Energy Society">
                     Power and Energy Society
                   </option>
+                  <option value="Aerospace and Electronic Systems Society">Aerospace and Electronic Systems Society</option>
+                  <option value="Communications Society">Communications Society</option>
+                  <option value="Nanotechnology Council">Nanotechnology Council</option>
                   <option value="Women in Engineering Society">
                     Women in Engineering Society
                   </option>

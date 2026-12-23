@@ -2,26 +2,21 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Chillapalli Navya Sri Lakshmi", position: "Chair",      image: "images/vts/img-01 2025.png" },
-  { name: "P. Venkatpranith Reddy",        position: "Vice Chair",  image: "images/vts/img-02 2025.png" },
+  { name: "Shifra Alina", position: "Chair", image: "/images/2026/vts-chair.jpg" },
+  { name: "Anusha", position: "Vice Chair", image: "/images/2026/vts-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Gutty Yuva Akhilesh Reddy",    position: "Design" },
-  { name: "Mancholla Ranateja",           position: "Design" },
-  { name: "P. Siddhartha",               position: "Design" },
-  { name: "Busireddigari Dhanush Reddy",  position: "Documentation" },
-  { name: "DSV Shiva Kumar",              position: "Documentation" },
-  { name: "Mohith Sai Vemula",            position: "Documentation" },
-  { name: "Syed Arham Souban",            position: "Documentation" },
-  { name: "P. Manasa",                    position: "Events & PR" },
-  { name: "Srichandana Velagapudi",       position: "Events & PR" },
-  { name: "Chelluboina Uday Ganesh",      position: "Social Media" },
-  { name: "Haresh Tatikonda",             position: "Social Media" },
-  { name: "Nandeeshwar Rao Veeramaneni",  position: "Social Media" },
-  { name: "Gaali Sai Praharshita",        position: "Tech" },
-  { name: "Pranavendra Samala",           position: "Tech" },
-  { name: "Syed Hussain Faraz",           position: "Tech" },
+  { name: "Rithwik Varma" },
+  { name: "Atharva Dhopeshwarkar" },
+  { name: "Naikoti Tejasri" },
+  { name: "Sri Sai Kangeti" },
+  { name: "Netra Kanakam" },
+  { name: "Syed Bilal Shakeel Ali" },
+  { name: "Yashwanth" },
+  { name: "Mohd Fareed Pasha" },
+  { name: "Mudili Suresh" },
+  { name: "Prasanna Gunnala" },
 ];
 
 export default function VehicularTechnologySociety() {

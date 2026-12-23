@@ -2,23 +2,21 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Tarini Rudrashetty", position: "Chair", image: "images/ras/img 2 2025.png" },
-  
-   { name: "Y. Harshith Kumar", position: "Vice Chair", image: "images/ras/img 1 2025.png" },
+  { name: "Kishore Reddy", position: "Chair", image: "/images/2026/ras-chair.jpg" },
+  { name: "Nooka Pragna", position: "Vice Chair", image: "/images/2026/ras-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Keerthana Polepeddi",   position: "Design" },
-  { name: "Madhu Sanku",           position: "Design" },
-  { name: "Sammeta Santhoosh",     position: "Design" },
-  { name: "Jalagam Hasini",        position: "Design" },
-  { name: "K Sherya",              position: "Design" },
-  { name: "Abinav Vanam",          position: "Documentation" },
-  { name: "Mohaseen Hussain",      position: "Social Media" },
-  { name: "Siddhartha Karre",      position: "Social Media" },
-  { name: "CH Harshavardhan",      position: "Social Media" },
-  { name: "K Vamshi Chandra Reddy",position: "Tech" },
-  { name: "Mugdha Battula",        position: "Tech" },
+  { name: "Hadassah Pesaramilli" },
+  { name: "Tanmay Rangoju" },
+  { name: "Naga Vaishnav Karthikeya" },
+  { name: "Rithwik Reddy Pinreddy" },
+  { name: "Sai Nihanth" },
+  { name: "Pavani" },
+  { name: "Mohammed Haneef" },
+  { name: "Sowjanya Vankudothu" },
+  { name: "K. Sri Ragha Sudha" },
+  { name: "Tudigani Kshethra" },
 ];
 
 export default function RoboticsAutomationSociety() {

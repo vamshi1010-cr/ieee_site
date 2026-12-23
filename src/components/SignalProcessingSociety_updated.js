@@ -2,24 +2,20 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Mahidhar Kumar Reddy", position: "Chair",      image: "images/sps/img-01 2025.png" },
-  { name: "Megha Annavarapu",     position: "Vice Chair",  image: "images/sps/img-02 2025.png" },
+  { name: "Aastha Monde", position: "Chair", image: "/images/2026/sps-chair.jpg" },
+  { name: "Deepika", position: "Vice Chair", image: "/images/2026/sps-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Lingam Sai Teja",              position: "Design" },
-  { name: "Palaparthi Vaidehi",           position: "Design" },
-  { name: "Paineni Jahnavi",              position: "Design" },
-  { name: "K Sai Sushanth Reddy",         position: "Design" },
-  { name: "Akash Sudhir",                 position: "Documentation" },
-  { name: "Sri Sathvik Varma Saripella",  position: "Documentation" },
-  { name: "Sheroji Rahul",                position: "Events & PR" },
-  { name: "Soumya Vemuri",               position: "Events & PR" },
-  { name: "A Rajeshwari",                 position: "Social Media" },
-  { name: "Rukmini Lanka",               position: "Social Media" },
-  { name: "Kura Samiksha Reddy",          position: "Tech" },
-  { name: "Madhuri",                      position: "Tech" },
-  { name: "Vangala Bhavya Sri",           position: "Tech" },
+  { name: "Harshitha" },
+  { name: "Jyothi Saranya" },
+  { name: "Purna Sri" },
+  { name: "Kshethra" },
+  { name: "Shahid" },
+  { name: "Phanindra" },
+  { name: "Prasanna" },
+  { name: "Suresh" },
+  { name: "Gundagani Karuna" },
 ];
 
 export default function SignalProcessingSociety() {

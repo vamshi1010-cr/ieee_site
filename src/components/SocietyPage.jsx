@@ -34,7 +34,7 @@ const LeadershipCard = ({ name, position, image }) => (
 const JuniorMember = ({ name, position }) => (
   <div className="sp-member">
     <span className="sp-member-name">{name}</span>
-    <span className="sp-member-role">{position}</span>
+    {position && <span className="sp-member-role">{position}</span>}
   </div>
 );
 
@@ -76,7 +76,7 @@ export default function SocietyPage({
           <section className="sp__section" id="leadership">
             <div className="sp__section-header">
               <span className="sp__overline">Leadership</span>
-              <h2 className="sp__heading">Society Heads 2024–25</h2>
+              <h2 className="sp__heading">Society Heads 2026–27</h2>
               <p className="sp__subtext">
                 Meet the dedicated leadership of the {name}.
               </p>

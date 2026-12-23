@@ -30,7 +30,7 @@ export default function HomePage() {
           </p>
           <p className="hp-body">
             The branch hosts flagship events like Robovanza, Masterclasses, and
-            Membership Drives every year. IEEE CBIT comprises eight specialised
+            Membership Drives every year. IEEE CBIT comprises eleven specialised
             societies, each focused on specific areas of engineering and
             technology — giving every student a community that matches their
             interests.
@@ -44,7 +44,7 @@ export default function HomePage() {
           <span className="hp-overline">Our Chapters</span>
           <h2 className="hp-heading">Societies</h2>
           <p className="hp-subheading">
-            Eight technical societies covering every domain of engineering —
+            Eleven technical societies covering every domain of engineering —
             find your community.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function HomePage() {
       <section className="hp-section hp-team" id="coreteam">
         <div className="hp-container">
           <span className="hp-overline">Leadership</span>
-          <h2 className="hp-heading">Senior Executive Board 2024–25</h2>
+          <h2 className="hp-heading">Senior Executive Board 2026–27</h2>
           <p className="hp-subheading">
             Meet the student leaders driving IEEE CBIT forward this year.
           </p>

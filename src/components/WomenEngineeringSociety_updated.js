@@ -2,20 +2,23 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  
-   { name: "Bandaru Srilakshmi Sowmya", position: "Chair", image: "images/wie/img-01 2025.png" },
-  { name: "Obulapuram Samhita", position: "Vice Chair", image: "images/wie/img-02 2025.png" },
+  { name: "Hamsini Yerragudi Venkata", position: "Chair", image: "/images/2026/wie-chair.jpg" },
+  { name: "Cheemala Siva Varshitha Reddy", position: "Vice Chair", image: "/images/2026/wie-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Navya Vipparthi",      position: "Design" },
-  { name: "Niharika Singh",       position: "Design" },
-  { name: "Cheemarla Rishitha",   position: "Documentation" },
-  { name: "Nainapally Rashmika",  position: "Documentation" },
-  { name: "Kunreddy Sruthi",      position: "Events & PR" },
-  { name: "Geethika G",           position: "Social Media" },
-  { name: "Hiranmai Banala",      position: "Social Media" },
-  { name: "N Soumya",             position: "Social Media" },
+  { name: "Ritika Panigrahi" },
+  { name: "B Parnikaa" },
+  { name: "M. Charanya Reddy" },
+  { name: "Shreya Rani" },
+  { name: "Javvadi Shiny" },
+  { name: "Snevida Cheekati" },
+  { name: "Maddikatla Harshitha" },
+  { name: "M Devarshini" },
+  { name: "K. Raj" },
+  { name: "Mukesh" },
+  { name: "K Maharshitha" },
+  { name: "Md Parvez" },
 ];
 
 export default function WomenEngineeringSociety() {

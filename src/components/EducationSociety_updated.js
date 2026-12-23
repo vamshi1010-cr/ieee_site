@@ -2,19 +2,22 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Anugu Srinithi",         position: "Chair",      image: "images/es/img-1 2025.png" },
-  { name: "M. Koushik Ram Reddy",   position: "Vice Chair",  image: "images/es/img-2 2025.png" },
+  { name: "Deekshith Vemana", position: "Chair", image: "/images/2026/es-chair.jpg" },
+  { name: "Deepak Kumar", position: "Vice Chair", image: "/images/2026/es-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Bheema Sai Rithvik",        position: "Design" },
-  { name: "Shaganti Jennifer Shalom",  position: "Design" },
-  { name: "Akella Harshith Saipaavan", position: "Documentation" },
-  { name: "T. Sai Sharan",             position: "Documentation" },
-  { name: "N. Yashwanth Sarma",        position: "Events & PR" },
-  { name: "Pothyreddy Likhitha",       position: "Events & PR" },
-  { name: "Tanvi Bejadi",              position: "Social Media" },
-  { name: "Mahit Hazari",              position: "Tech" },
+  { name: "Tanishq Hardayal" },
+  { name: "Thoutam Rishi" },
+  { name: "M Sujay Praneeth Reddy" },
+  { name: "Shaik Kauser Farhaan" },
+  { name: "Diya Agarwal" },
+  { name: "Rajulapati Ekta Purnima" },
+  { name: "Kurella Lahari Priya" },
+  { name: "Vysyaraju Nidyathi" },
+  { name: "L. Sreesha Reddy" },
+  { name: "Md Parvez" },
+  { name: "Gelella Varthika Reddy" },
 ];
 
 export default function EducationSociety() {

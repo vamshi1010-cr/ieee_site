@@ -2,25 +2,23 @@ import React from "react";
 import SocietyPage from "./SocietyPage";
 
 const leadership = [
-  { name: "Pullayi Thrisha", position: "Chair",      image: "images/cs/img-1 2025.png" },
-  { name: "Mahit Hazari",    position: "Vice Chair",  image: "images/cs/img-2 2025.png" },
+  { name: "Kaushik Ram Reddy", position: "Chair", image: "/images/2026/cs-chair.jpg" },
+  { name: "Vaishnav Karthikeya", position: "Vice Chair", image: "/images/2026/cs-vc.jpg" },
 ];
 
 const juniorEB = [
-  { name: "Anumula Sri Hasini",     position: "Design" },
-  { name: "Tejasree Jilla",         position: "Design" },
-  { name: "Hrishikesh Reddy",       position: "Documentation" },
-  { name: "Gubbala Mani Varsha",    position: "Tech" },
-  { name: "Venkata Shashank",       position: "Tech" },
-  { name: "Srikar Acharya",         position: "Tech" },
-  { name: "Nikhil Hazari",          position: "Tech" },
-  { name: "Pragallapati Saketh",    position: "Tech" },
-  { name: "Rushil Sarapu",          position: "Tech" },
-  { name: "Shashidhar Nagunuri",    position: "Tech" },
-  { name: "Vishnu Vardhan",         position: "Tech" },
-  { name: "P.S. Mayoor",            position: "Social Media & PR" },
-  { name: "Saketh Vemulapati",      position: "Social Media & PR" },
-  { name: "Harsh Kumar",            position: "Events" },
+  { name: "Abhinav Bharadwaj Mangu" },
+  { name: "Duddala Krishna Tejashwini" },
+  { name: "Manogna Tirumani" },
+  { name: "Umme Habeeba" },
+  { name: "Naga Vaishnav Karthik" },
+  { name: "Uday Rayavarapu" },
+  { name: "R Sayi Parthu" },
+  { name: "Tanish Jami" },
+  { name: "Venkata Niranth Korivi" },
+  { name: "Chappidi Venkata Ram Aneesh" },
+  { name: "Yajnesh Kollipara" },
+  { name: "Nihar Eti" },
 ];
 
 export default function ComputerSociety() {

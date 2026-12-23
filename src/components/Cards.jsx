@@ -3,6 +3,9 @@ import { NavLink } from "react-router-dom";
 import "./Cards.css";
 
 const SOCIETY_ABBR = {
+  "Aerospace and Electronic Systems Society": "AESS",
+  "Communications Society": "ComSoc",
+  "Nanotechnology Council": "NANO",
   "Circuits and Systems Society":      "CAS",
   "Computer Society":                  "CS",
   "Education Society":                 "ES",

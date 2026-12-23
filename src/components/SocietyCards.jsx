@@ -3,6 +3,9 @@ import Cards from "./Cards";
 import "./SocietyCards.css";
 
 const SOCIETIES = [
+  { img: "images/aess_soc.jpg", societyName: "Aerospace and Electronic Systems Society", description: "Explore aerospace, radar, navigation and avionics.", link: "aerospace-electronic-systems-society" },
+  { img: "images/comsoc_soc.jpg", societyName: "Communications Society", description: "Networks, wireless and everything that keeps people connected.", link: "communications-society" },
+  { img: "images/nano_soc.jpg", societyName: "Nanotechnology Council", description: "Discover nanomaterials, nanodevices and their applications.", link: "nanotechnology-council" },
   {
     img:         "images/c_n_s.jpg",
     societyName: "Circuits and Systems Society",

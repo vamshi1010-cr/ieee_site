@@ -11,6 +11,9 @@ import WomenEngineeringSociety from "./WomenEngineeringSociety_updated";
 import EducationSociety from "./EducationSociety_updated";
 import PowerEnergySociety from "./PowerEnergySociety_updated";
 import VehicularTechnologySociety from "./VehicularTechnologySociety_updated";
+import AerospaceSociety from "./AerospaceSociety";
+import CommunicationsSociety from "./CommunicationsSociety";
+import NanotechnologyCouncil from "./NanotechnologyCouncil";
 import EventsPage from "./EventsPage";
 import { Toaster } from "react-hot-toast";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -50,6 +53,9 @@ function App() {
             <Route path="women-engineering-society" element={<WomenEngineeringSociety />} />
             <Route path="vehicular-technology-society" element={<VehicularTechnologySociety />} />
             <Route path="education-society" element={<EducationSociety />} />
+            <Route path="aerospace-electronic-systems-society" element={<AerospaceSociety />} />
+            <Route path="communications-society" element={<CommunicationsSociety />} />
+            <Route path="nanotechnology-council" element={<NanotechnologyCouncil />} />
             <Route path="login" element={<LoginForm />} />
             <Route path="power-energy-society" element={<PowerEnergySociety />} />
             <Route path="events/:id" element={<EventsPage />} />

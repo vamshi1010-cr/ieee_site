@@ -3,24 +3,33 @@ import { FaLinkedin } from "react-icons/fa";
 import "./TeamCarousel.css";
 
 /* ============================================================
-   Senior Executive Board — 2025-26
+   Senior Executive Board — 2026-27
    To add a photo: set `image` to the filename in public/images/core-team/
    To add LinkedIn: set `linkedin` to the profile URL
    ============================================================ */
 const EXECUTIVE = [
-  { name: "Sowmya Nihitha Nadimpalli",      role: "President",          image: "core-team/president.png" },
-  { name: "Nimmaraju Yashwanth Sarma",      role: "Vice President",     image: "core-team/vice-president.png" },
-  { name: "M. Srikar Acharya",              role: "Secretary",          image: "core-team/secretary.png" },
-  { name: "B. Shanmukh Sai",                role: "Joint Secretary",    image: "core-team/joint-secretary.png" },
-  { name: "Akella Harshith Saipaavan",      role: "Treasurer",          image: "core-team/treasurer.png" },
-  { name: "K Vamshi Chandra Reddy",         role: "Technical Head",     image: "core-team/technical-head.png", linkedin:"https://www.linkedin.com/in/k-vamshi-chandra-reddy" },
-  { name: "RS Vaibhav",                     role: "Design Head",        image: "core-team/design-head.png" },
-  { name: "Likita Reddy Chitti",            role: "Design Head",        image: "core-team/design-head-2.png" },
-  { name: "Tanvi Bejadi",                   role: "Documentation Head", image: "core-team/documentation-head.png" },
-  { name: "Sheroji Rahul",                  role: "PR Head",            image: "core-team/pr-head.png" },
-  { name: "S. Santhoish Maadhur",           role: "PR Head",            image: "core-team/pr-head-2.png" },
-  { name: "Lingam Sai Teja",                role: "Social Media Head",  image: "core-team/social-media-head.png" },
+  { name: "Prabhugari Sri Kruthi", role: "Chair", image: "2026/chair.jpg" },
+  { name: "Megha Annavarapu", role: "Vice Chair", image: "2026/vice-chair.jpg" },
+  { name: "Bathula Vaishnavi Reddy", role: "General Secretary", image: "2026/gen-sec.jpg" },
+  { name: "Mahidhar", role: "Joint Secretary", image: "2026/joint-sec.jpg" },
+  { name: "Jaidev M", role: "Treasurer", image: "2026/treasurer.jpg" },
+  { name: "K Vamshi Chandra Reddy", role: "Technical Head", image: "2026/tech-head.jpg", linkedin: "https://linkedin.com/in/vamshi-kohir" },
+  { name: "Vainavi Venkat", role: "Technical Co-Head", image: "2026/tech-cohead.jpg" },
+  { name: "Srinivesh Reddy", role: "Design Head", image: "2026/design-head.jpg" },
+  { name: "Naralasetty Rohini", role: "PR Head", image: "2026/pr-head.jpg" },
+  { name: "Gopthri Yellapragada", role: "PR Co-Head", image: "2026/pr-cohead.jpg" },
+  { name: "Vittalreddygari Thanishta Reddy", role: "Documentation Head", image: "2026/doc-head.jpg" },
+  { name: "Nareddy Rithisha", role: "Documentation Co-Head", image: "2026/doc-cohead.jpg" },
+  { name: "S. Santhoosh Maadhur", role: "Social Media Head", image: "2026/sm-head.jpg" },
+  { name: "Yashwanth", role: "Social Media Co-Head", image: "2026/sm-cohead.jpg" },
 ];
+
+const ADVISORS = [
+  { name: "Hamsini Yerragudi Venkata", role: "Senior Advisor Chair", image: "2026/adv-hamsini.jpg" },
+  { name: "Vishal Badri", role: "Senior Advisor Vice Chair", image: "2026/adv-vishal.jpg" },
+  { name: "Tanvi Bejadi", role: "Senior Advisor Vice Chair", image: "2026/adv-tanvi.jpg" },
+];
+
 
 function MemberCard({ member, index, visible }) {
   return (
@@ -85,11 +94,22 @@ export default function TeamCarousel() {
     <div className="team-section" ref={sectionRef}>
       <div className="team-group">
         <div className="team-group__header">
-          <span className="team-group__label">Executive Board · 2025–26</span>
+          <span className="team-group__label">Executive Board · 2026–27</span>
           <div className="team-group__line" aria-hidden="true" />
         </div>
         <div className="team-grid team-grid--executive">
           {EXECUTIVE.map((member, i) => (
+            <MemberCard key={i} member={member} index={i} visible={visible} />
+          ))}
+        </div>
+      </div>
+      <div className="team-group">
+        <div className="team-group__header">
+          <span className="team-group__label">Senior Advisors</span>
+          <div className="team-group__line" aria-hidden="true" />
+        </div>
+        <div className="team-grid team-grid--executive">
+          {ADVISORS.map((member, i) => (
             <MemberCard key={i} member={member} index={i} visible={visible} />
           ))}
         </div>
