@@ -59,13 +59,17 @@ function sample(parts, N, pal, o = {}) {
     C = new Float32Array(N * 3),
     Z = new Float32Array(N),
     Q = new Float32Array(N);
+  /* Blocks just large enough to touch their neighbours, however many there are. */
+  const scale = o.s || 1;
+  const size = Math.min(0.075, Math.max(o.z || 0.044, Math.sqrt(sum / N) * scale * 1.12));
   let k = 0;
   for (let i = 0; i < N; i++) {
-    const u = ((i + Math.random()) / N) * sum;
+    const u = ((i + 0.5) / N) * sum;
     while (tri[k][0] < u && k < tri.length - 1) k++;
     const [, t, p] = tri[k];
-    let a = Math.random(),
-      b = Math.random();
+    /* The R2 sequence spreads points evenly; plain random numbers leave clumps and holes. */
+    let a = (0.5 + i * 0.7548776662) % 1,
+      b = (0.5 + i * 0.569840291) % 1;
     if (a + b > 1) {
       a = 1 - a;
       b = 1 - b;
@@ -74,10 +78,9 @@ function sample(parts, N, pal, o = {}) {
       .clone()
       .addScaledVector(t[1].clone().sub(t[0]), a)
       .addScaledVector(t[2].clone().sub(t[0]), b);
-    const s = o.s || 1;
-    P.set([v.x * s + (o.x || 0), v.y * s + (o.y || 0), v.z * s], i * 3);
+    P.set([v.x * scale + (o.x || 0), v.y * scale + (o.y || 0), v.z * scale], i * 3);
     C.set(pal[p.c || 0], i * 3);
-    Z[i] = (o.z || 0.044) * (0.7 + Math.random() * 0.6);
+    Z[i] = size * (0.88 + Math.random() * 0.24);
     Q[i] = p.sp || 0;
   }
   return shuffle({ P, C, Z, Q, hub: o.hub || [0, 0], wave: 0, tilt: o.tilt || [0.15, -0.45] });

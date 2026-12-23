@@ -4,7 +4,8 @@ import { scroller } from "../world/scroller";
 
 /* New page: start at the top. A #link: travel to that section. Back button: leave it to the browser. */
 export default function ScrollManager() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
+  const instant = Boolean(state?.instant);
   const action = useNavigationType();
   const previous = useRef(null);
 
@@ -17,16 +18,16 @@ export default function ScrollManager() {
       const timer = setTimeout(
         () => {
           const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-          if (el) scroller.to(el, !samePage);
+          if (el) scroller.to(el, !samePage || instant);
         },
         samePage ? 0 : 60
       );
       return () => clearTimeout(timer);
     }
-    if (samePage) scroller.to(0);
+    if (samePage) scroller.to(0, instant);
     else if (!firstLoad && action !== "POP") scroller.to(0, true);
     return undefined;
-  }, [pathname, hash, key, action]);
+  }, [pathname, hash, key, action, instant]);
 
   return null;
 }

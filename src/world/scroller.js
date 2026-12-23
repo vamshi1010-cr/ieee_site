@@ -4,6 +4,8 @@ export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
 
 /* Smooth scrolling, or the browser's own when the visitor prefers less motion. */
 let lenis = null;
+let lastY = 0;
+let speed = 0;
 
 export const scroller = {
   start() {
@@ -13,8 +15,15 @@ export const scroller = {
     lenis?.destroy();
     lenis = null;
   },
-  raf: (now) => lenis?.raf(now),
-  velocity: () => lenis?.velocity ?? 0,
+  raf(now, dt) {
+    lenis?.raf(now);
+    /* Measured from the page itself, so it is right for wheels, keys, scrollbars and jumps alike,
+       and is always zero once the page stands still. In pixels per 60th of a second. */
+    const moved = window.scrollY - lastY;
+    lastY = window.scrollY;
+    speed = Math.abs(moved) > window.innerHeight ? 0 : moved / Math.max(1, dt * 60);
+  },
+  velocity: () => speed,
   /* Opening a dialog must not leave the page scrolling behind it. */
   lock: () => lenis?.stop(),
   unlock: () => lenis?.start(),

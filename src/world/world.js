@@ -38,9 +38,12 @@ const PHONE = {
   default: [0, 0.98, 0.58],
 };
 const placeOf = (stop) => {
-  /* Beside the home page's event list the trophy has its own spot; elsewhere it stands like the rest. */
+  /* Some objects have a special spot on the home page. In the menu, and for the trophy on event
+     pages, they stand where every other object does. */
   const { key: name } = STOPS[stop];
-  const key = name === "trophy" && route.mode === "fixed" ? "default" : name;
+  const plain =
+    (preview !== null && name !== "field") || (name === "trophy" && route.mode === "fixed");
+  const key = plain ? "default" : name;
   if (isPhone()) return PHONE[key] ?? PHONE.default;
   const spread = clamp(window.innerWidth / window.innerHeight / 1.6, 0.62, 1.15);
   const [x, y, scale] = WIDE[key] ?? WIDE.default;
@@ -51,6 +54,8 @@ const mouse = { x: 0, y: 0, active: false };
 const spin = { x: 0, y: 0, vx: 0, vy: 0 };
 const frameListeners = new Set();
 let route = { mode: "fixed", stop: 0 };
+let preview = null;
+let idle = 0;
 let position = 0;
 let morph = null;
 let current = -1;
@@ -61,26 +66,35 @@ let words = [];
 let press = null;
 let raf = 0;
 let last = 0;
+let lastTarget = null;
 let lastBg = "";
 let lastSkew = "";
 
 function advance(dt, still) {
-  const target = route.mode === "scroll" ? route.getPosition() : route.stop;
+  const following = route.mode === "scroll" && preview === null;
+  let target = preview ?? (following ? route.getPosition() : route.stop);
+  /* When scrolling pauses halfway between two objects, settle on the nearer one. */
+  idle = Math.abs(scroller.velocity()) < 0.4 && target === lastTarget ? idle + dt : 0;
+  lastTarget = target;
+  if (following && idle > 0.18) target = Math.round(target);
   if (morph) {
-    morph.t = Math.min(1, morph.t + dt / MORPH_SECONDS);
+    /* If the visitor already wants something else, finish this change quickly. */
+    const rush = Math.abs(target - morph.to) > 0.6 ? 3 : 1;
+    const seconds = preview === null ? MORPH_SECONDS : 0.85;
+    morph.t = Math.min(1, morph.t + (dt * rush) / seconds);
     if (morph.t < 1) return;
     position = morph.to;
     morph = null;
   }
   /* Far jumps (a link, a new page) morph directly instead of flicking through every stop. */
-  if (Math.abs(target - position) > 1.6 || (route.mode === "fixed" && position !== target)) {
+  if (Math.abs(target - position) > 1.6 || (!following && position !== target)) {
     const from = Math.round(position);
     const to = Math.round(target);
     position = to;
     if (from !== to && !still) morph = { from, to, t: 0 };
   } else if (still) position = Math.round(target);
   else {
-    position += (target - position) * (1 - Math.exp(-dt * 9));
+    position += (target - position) * (1 - Math.exp(-dt * (idle > 0.18 ? 4 : 9)));
     if (Math.abs(target - position) < 0.0005) position = target;
   }
 }
@@ -107,7 +121,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   const still = reducedMotion();
-  scroller.raf(now);
+  scroller.raf(now, dt);
   velocity += (scroller.velocity() - velocity) * 0.12;
   advance(dt, still);
 
@@ -133,7 +147,9 @@ function frame(now) {
 
   if (!renderer) return;
   const [pa, pb] = [placeOf(a), placeOf(b)];
-  place = pa.map((v, i) => v + (pb[i] - v) * ease);
+  const goal = pa.map((v, i) => v + (pb[i] - v) * ease);
+  const glide = still ? 1 : 1 - Math.exp(-dt * 12);
+  place = place ? place.map((v, i) => v + (goal[i] - v) * glide) : goal;
   spin.x += spin.vx;
   spin.y += spin.vy;
   spin.vx *= 0.93;
@@ -166,7 +182,9 @@ function onPointerMove(e) {
   }
 }
 const onPointerDown = (e) => {
-  const busy = e.target.closest?.("a,button,input,textarea,select,label,dialog,figure,.sheet,.ev");
+  const busy = e.target.closest?.(
+    "a,button,input,textarea,select,label,figure,[role=option],.lightbox,.sheet,.ev"
+  );
   press = busy ? null : { x: e.clientX, y: e.clientY };
 };
 const onPointerUp = (e) => {
@@ -231,10 +249,17 @@ export const world = {
   },
   followScroll(getPosition) {
     route = { mode: "scroll", getPosition };
+    preview = null;
   },
   restAt(stop) {
     route = { mode: "fixed", stop: typeof stop === "string" ? stopOf(stop) : stop };
+    preview = null;
   },
+  /* The menu shows a destination's object before you go there. null returns to the page's own. */
+  preview(stop) {
+    preview = stop;
+  },
+  currentStop: () => current,
   onFrame(listener) {
     frameListeners.add(listener);
     return () => frameListeners.delete(listener);

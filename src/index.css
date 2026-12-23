@@ -85,7 +85,6 @@ ul {
   outline-offset: 3px;
 }
 .sheet :focus-visible,
-.menu :focus-visible,
 html[data-tone="dark"] :focus-visible {
   outline-color: var(--blue);
 }
@@ -308,71 +307,126 @@ html .nav--sheet .nav__menu {
   width: 30px;
 }
 
+/* The menu lies over the 3D world while the page itself is hidden. */
+main,
+.nav,
+.rail {
+  transition: opacity 0.25s;
+}
+.menu-open main,
+.menu-open .nav,
+.menu-open .rail {
+  opacity: 0;
+  visibility: hidden;
+}
 .menu {
-  width: min(620px, calc(100vw - 32px));
-  margin: 12vh auto auto;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
   padding: 0;
   border: 0;
-  border-radius: 18px;
   overflow: hidden;
+  color: #fff;
+  background: none;
+}
+html[data-tone="dark"] .menu {
   color: var(--ink);
-  background: #fff;
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
 }
 .menu::backdrop {
-  background: #001c2dcc;
-}
-.menu form {
-  display: flex;
-  border-bottom: 2px solid var(--line);
-}
-.menu input {
-  flex: 1;
-  padding: 20px 24px;
-  border: 0;
   background: none;
-  outline-offset: -4px;
 }
-.menu input::placeholder {
-  color: #5c7280;
-  opacity: 1;
-}
-.menu__close {
-  border: 0;
-  padding: 0 24px;
-  background: none;
-  font-weight: 700;
-  outline-offset: -4px !important;
-}
-.menu ul {
-  max-height: 58vh;
-  overflow: auto;
-  padding: 8px;
-}
-.menu li button {
+.menu__top {
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 46px;
-  padding: 9px 16px;
+  gap: 24px;
+  padding: 14px var(--gutter) 0;
+}
+.menu__top input {
+  flex: 1;
+  height: 60px;
+  padding: 0;
   border: 0;
-  border-radius: 9px;
   background: none;
-  text-align: left;
-}
-.menu li button:hover,
-.menu li button:focus-visible {
-  background: #e3eff6;
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 600;
   outline: 0;
+  caret-color: currentColor;
 }
-.menu i {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
+.menu__top input::placeholder {
+  color: inherit;
+  opacity: 0.75;
+}
+.menu__list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2vh;
+  padding: 1vh var(--gutter) 4.5vh;
+  overflow: hidden auto;
+}
+.menu__item {
+  width: fit-content;
+  cursor: pointer;
+  animation: menu-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 22ms);
+}
+.menu__item span {
+  display: block;
+  font-weight: 800;
+  font-stretch: 66%;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform-origin: left;
+  transition:
+    font-stretch 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    font-weight 0.3s,
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.menu__item[aria-selected="true"] span {
+  font-weight: 900;
+  font-stretch: var(--wide);
+}
+.menu__societies .menu__item span {
+  font-size: min(5.6vh, 3.5vw);
+  line-height: 1.19;
+}
+.menu__societies .menu__item[aria-selected="true"] span {
+  transform: translateX(0.35em);
+}
+.menu__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 1.5em;
+  font-size: clamp(19px, 1.75vw, 30px);
+}
+.menu__pages .menu__item span {
+  font-stretch: 90%;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.menu__pages .menu__item[aria-selected="true"] span {
+  font-stretch: 90%;
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
 }
 .menu__none {
-  padding: 16px;
+  margin: auto 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-70px) skewX(14deg);
+  }
 }
 
 /* ---------- Home ---------- */
@@ -1320,6 +1374,37 @@ html .footer .btn {
   .turn a {
     gap: 14px;
     padding: 18px;
+  }
+}
+@media (max-width: 860px) {
+  .menu__list {
+    flex: none;
+    justify-content: flex-start;
+    gap: 0;
+    height: 52dvh;
+    margin-top: auto;
+    padding-bottom: 9vh;
+    mask-image: linear-gradient(transparent, #000 5%, #000 84%, transparent);
+  }
+  .menu__item {
+    width: 100%;
+  }
+  .menu__societies .menu__item span,
+  .menu__pages .menu__item span {
+    font-size: min(6.2vw, 38px);
+    font-stretch: 66%;
+    font-weight: 800;
+    line-height: 46px;
+  }
+  .menu__societies .menu__item[aria-selected="true"] span,
+  .menu__pages .menu__item[aria-selected="true"] span {
+    font-stretch: min(var(--wide), 100%);
+    font-weight: 900;
+    text-decoration: none;
+    transform: none;
+  }
+  .menu__pages {
+    display: block;
   }
 }
 @media (max-width: 520px) {
