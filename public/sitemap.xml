@@ -5,11 +5,23 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ieee-cbit-official.vercel.app/computer-society</loc>
+    <loc>https://ieee-cbit-official.vercel.app/aerospace-electronic-systems-society</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ieee-cbit-official.vercel.app/communications-society</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ieee-cbit-official.vercel.app/nanotechnology-council</loc>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ieee-cbit-official.vercel.app/circuits-systems-society</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ieee-cbit-official.vercel.app/computer-society</loc>
     <priority>0.8</priority>
   </url>
   <url>
@@ -35,5 +47,9 @@
   <url>
     <loc>https://ieee-cbit-official.vercel.app/vehicular-technology-society</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ieee-cbit-official.vercel.app/gallery</loc>
+    <priority>0.6</priority>
   </url>
 </urlset>

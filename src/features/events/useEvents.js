@@ -6,10 +6,11 @@ export function useEvents() {
     isLoading,
     data: events,
     error,
+    refetch,
   } = useQuery({
     queryKey: ["events"],
     queryFn: getEvents,
   });
 
-  return { isLoading, events, error };
+  return { isLoading, events, error, refetch };
 }

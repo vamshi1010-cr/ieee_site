@@ -9,9 +9,9 @@ export function useEvent() {
     data: event,
     error,
   } = useQuery({
-    queryKey: ["event"],
+    queryKey: ["event", id],
     queryFn: () => getEvent(id),
+    retry: 1,
   });
-  //   console.log(event);
   return { isLoading, event, error };
 }

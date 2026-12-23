@@ -12,6 +12,7 @@ export function useCreateEvent() {
       navigate("/");
       queryClient.invalidateQueries(["events"]);
     },
+    onError: (err) => toast.error(err.message),
   });
   return { createEvent, isLoading };
 }
