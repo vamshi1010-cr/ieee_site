@@ -521,22 +521,26 @@ export function makeShape(key, N, colours) {
     );
   }
   if (key === "logo") {
-    const p = LOGO.map(([a, b, c]) => [a, b, rgb(c)]);
+    const colours = LOGO.colours.map(rgb);
+    const jitter = (size) => (Math.random() - 0.5) * size;
+    /* The lettering gets its own share of smaller blocks in a thin layer, so it stays readable. */
+    const letters = Math.round(N * 0.3);
     return free(
       N,
-      () => {
-        const q = p[Math.floor(Math.random() * p.length)];
+      (i) => {
+        if (i < letters) {
+          const [x, y] = LOGO.letters[i % LOGO.letters.length];
+          return [[x, y, jitter(0.07)], colours[1], 0.021];
+        }
+        const [x, y, c] =
+          LOGO.emblem[Math.floor(((i - letters) * LOGO.emblem.length) / (N - letters))];
         return [
-          [
-            q[0] + (Math.random() - 0.5) * 0.016,
-            q[1] + (Math.random() - 0.5) * 0.016,
-            (Math.random() - 0.5) * 0.3,
-          ],
-          q[2],
-          0.03 + Math.random() * 0.012,
+          [x + jitter(0.008), y + jitter(0.008), jitter(0.1)],
+          colours[c],
+          (N < 10000 ? 0.023 : 0.0205) + Math.random() * 0.004,
         ];
       },
-      { tilt: [0.05, -0.4] }
+      { tilt: [0.03, -0.22] }
     );
   }
   if (key === "field")

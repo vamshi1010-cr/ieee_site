@@ -46,7 +46,7 @@ export default function LoginPage() {
           />
         </label>
         <button className="btn" disabled={isLoading}>
-          {isLoading ? "Logging in…" : "Login"}
+          {isLoading ? "Logging in..." : "Login"}
         </button>
       </form>
     </div>

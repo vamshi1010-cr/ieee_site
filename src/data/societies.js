@@ -246,7 +246,7 @@ export const SOCIETIES = [
     name: "Signal Processing Society",
     tagline: "Unveiling the hidden world within signals.",
     description:
-      "The CBIT IEEE Student Chapter's Signal Processing Society (SPS) branch fuels your passion for analyzing, interpreting, and manipulating signals — the building blocks of audio, speech, images, and more. Aligned with the world's leading IEEE SPS, we offer a comprehensive exploration of this dynamic field. From core signal and image processing to cutting-edge applications in speech, audio, multimedia, and communication, you'll gain access to valuable resources, connect with experts, and participate in workshops and conferences. Sharpen your skills, gain insights through mentorship, and potentially contribute to groundbreaking research.",
+      "The CBIT IEEE Student Chapter's Signal Processing Society (SPS) branch fuels your passion for analyzing, interpreting, and manipulating signals, the building blocks of audio, speech, images, and more. Aligned with the world's leading IEEE SPS, we offer a comprehensive exploration of this dynamic field. From core signal and image processing to cutting-edge applications in speech, audio, multimedia, and communication, you'll gain access to valuable resources, connect with experts, and participate in workshops and conferences. Sharpen your skills, gain insights through mentorship, and potentially contribute to groundbreaking research.",
     poster: "/images/sig_soc.jpg",
     color: "#0077c8",
     ink: "#ffffff",
@@ -281,7 +281,12 @@ export const SOCIETIES = [
     blocks: ["#ffffff", "#ffb81c"],
     ring: "#f08cf0",
     leadership: [
-      { name: "Hamsini Yerragudi Venkata", role: "Chair", image: "/images/2026/wie-chair.jpg" },
+      {
+        name: "Hamsini Yerragudi Venkata",
+        role: "Chair",
+        image: "/images/2026/wie-chair.jpg",
+        linkedin: "https://www.linkedin.com/in/hamsini-yerragudi-venkata-002bb2359/",
+      },
       {
         name: "Cheemala Siva Varshitha Reddy",
         role: "Vice Chair",

@@ -17,7 +17,7 @@ export default function EventPage() {
   useRestAt(society ? societyStop(society) : "trophy");
   const [open, setOpen] = useState(null);
 
-  if (isLoading) return <Status>Loading event…</Status>;
+  if (isLoading) return <Status>Loading event...</Status>;
   if (!event)
     return (
       <div className="blank">

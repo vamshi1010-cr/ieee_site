@@ -25,7 +25,7 @@ function Hero() {
       </h1>
       <p>
         The IEEE CBIT Student Branch connects engineers, innovators, and leaders at Chaitanya
-        Bharathi Institute of Technology — through technical events, workshops, and eleven active
+        Bharathi Institute of Technology through technical events, workshops, and eleven active
         technical societies.
       </p>
       <div className="actions">
@@ -50,14 +50,14 @@ function About() {
       <h2 ref={heading}>What is IEEE CBIT?</h2>
       <p ref={first}>
         The IEEE CBIT Student Branch at Chaitanya Bharathi Institute of Technology is a pioneering
-        student branch affiliated with IEEE — the world's largest technical professional
+        student branch affiliated with IEEE, the world's largest technical professional
         organisation. We provide a platform for students to engage with cutting-edge technology,
         conduct events, seminars, and webinars, and network with industry professionals.
       </p>
       <p ref={second}>
         The branch hosts flagship events like Robovanza, Masterclasses, and Membership Drives every
         year. IEEE CBIT comprises eleven specialised societies, each focused on specific areas of
-        engineering and technology — giving every student a community that matches their interests.
+        engineering and technology, giving every student a community that matches their interests.
       </p>
     </section>
   );
@@ -134,7 +134,7 @@ export default function HomePage() {
       <div id="societies">
         <h2 className="sr-only">Societies</h2>
         <p className="sr-only">
-          Eleven technical societies covering every domain of engineering — find your community.
+          Eleven technical societies covering every domain of engineering. Find your community.
         </p>
         {SOCIETIES.map((society, i) => (
           <SocietyScene key={society.slug} society={society} stop={i + 2} />
@@ -145,7 +145,7 @@ export default function HomePage() {
         <div className="happenings__intro">
           <h2 ref={eventsHeading}>Events</h2>
           <p>
-            Workshops, competitions, and seminars — there's always something happening at IEEE CBIT.
+            Workshops, competitions, and seminars. There's always something happening at IEEE CBIT.
           </p>
         </div>
         <EventList />

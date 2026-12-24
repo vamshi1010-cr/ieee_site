@@ -69,9 +69,7 @@ export default function Team({ stop }) {
         <h2>Senior Executive Board {BOARD_YEAR}</h2>
         <p className="team__note">
           Meet the student leaders driving IEEE CBIT forward this year.
-          <b>
-            {active >= EXECUTIVE.length ? "Senior Advisors" : `Executive Board · ${BOARD_YEAR}`}
-          </b>
+          <b>{active >= EXECUTIVE.length ? "Senior Advisors" : `Executive Board ${BOARD_YEAR}`}</b>
         </p>
         <div className="team__ring" ref={ring}>
           {EVERYONE.map((person, i) => (

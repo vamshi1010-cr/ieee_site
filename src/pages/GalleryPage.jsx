@@ -69,7 +69,7 @@ export default function GalleryPage() {
         </p>
       </header>
       <div className="sheet sheet--gallery">
-        {isLoading && <Status>Loading photos…</Status>}
+        {isLoading && <Status>Loading photos...</Status>}
         {error && <Status onRetry={refetch}>We couldn't load the photos.</Status>}
         {!isLoading && !error && photos.length === 0 && <Status>No photos here yet.</Status>}
         <div className="prints" ref={table}>

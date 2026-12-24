@@ -35,7 +35,7 @@ export default function Footer({ stop, solid }) {
             <h3>Visit Us</h3>
             <iframe
               src={MAP_URL}
-              title="Google Maps - CBIT Location"
+              title="CBIT on Google Maps"
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
@@ -46,18 +46,14 @@ export default function Footer({ stop, solid }) {
       </div>
       <div className="footer__end">
         <p>
-          IEEE Student Branch · CBIT Hyderabad. Official student branch of the Institute of
-          Electrical and Electronics Engineers (IEEE) — the world's largest technical professional
-          organisation.
+          Official student branch of the Institute of Electrical and Electronics Engineers (IEEE),
+          the world's largest technical professional organisation. Region 10, Asia Pacific.
         </p>
         <p>
-          Advancing Technology for Humanity — IEEE Student Branch, Chaitanya Bharathi Institute of
-          Technology, Hyderabad. Region 10 · Asia Pacific
+          IEEE Student Branch, Chaitanya Bharathi Institute of Technology, Hyderabad. Advancing
+          Technology for Humanity.
         </p>
-        <p>
-          © {new Date().getFullYear()} IEEE CBIT Student Branch. All rights reserved. A student
-          branch of IEEE — Institute of Electrical and Electronics Engineers.
-        </p>
+        <p>© {new Date().getFullYear()} IEEE CBIT Student Branch. All rights reserved.</p>
       </div>
     </footer>
   );

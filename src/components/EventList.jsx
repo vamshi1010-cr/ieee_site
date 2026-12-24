@@ -70,7 +70,7 @@ export default function EventList({ society }) {
     return () => window.removeEventListener("pointermove", move);
   }, [peek]);
 
-  if (isLoading) return <Status>Loading events…</Status>;
+  if (isLoading) return <Status>Loading events...</Status>;
   if (error) return <Status onRetry={refetch}>We couldn't load the events.</Status>;
 
   const list = society ? events.filter((event) => isHostedBy(event, society)) : events;

@@ -47,8 +47,9 @@ test("event fields are formatted", () => {
   expect(photosOf({ image: null })).toEqual([]);
   expect(formatDate("2026-08-07")).toMatch(/7 Aug 2026/);
   expect(formatDate("soon")).toBe("soon");
-  expect(shorten("one two three", 2)).toBe("one two…");
+  expect(shorten("one two three", 2)).toBe("one two...");
   expect(shorten("one two", 2)).toBe("one two");
+  expect(shorten("one two, three", 2)).toBe("one two...");
 });
 
 test("contact form accepts only the two allowed domains", () => {

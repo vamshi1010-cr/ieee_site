@@ -23,7 +23,7 @@ const SCREEN_HEIGHT = 2 * 7 * Math.tan((19 * Math.PI) / 180);
 /* [x, y, scale] of each object, on wide screens and on phones. */
 const WIDE = {
   globe: [2.1, -0.05, 1],
-  logo: [2, -0.05, 1.05],
+  logo: [1.95, -0.05, 1.18],
   field: [0, -0.5, 1],
   trophy: [2.2, 0.55, 0.82],
   plane: [2.1, 1.35, 0.6],
@@ -32,7 +32,7 @@ const WIDE = {
 };
 const PHONE = {
   globe: [0.2, -1.72, 0.6],
-  logo: [0, 1.25, 0.52],
+  logo: [0, 1.02, 0.56],
   field: [0, -0.4, 1],
   trophy: [0, -0.68, 0.46],
   plane: [0.72, 1.62, 0.27],

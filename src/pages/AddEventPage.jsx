@@ -88,7 +88,7 @@ export default function AddEventPage() {
           </label>
         )}
         <button className="btn" disabled={isLoading}>
-          {isLoading ? "Creating…" : "Create Event"}
+          {isLoading ? "Creating..." : "Create Event"}
         </button>
       </form>
     </div>

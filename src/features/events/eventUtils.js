@@ -29,5 +29,10 @@ export const hostSociety = (event) => SOCIETIES.find((society) => isHostedBy(eve
 
 export const shorten = (text = "", words = 24) => {
   const all = text.trim().split(/\s+/);
-  return all.length > words ? `${all.slice(0, words).join(" ")}…` : text;
+  return all.length > words
+    ? `${all
+        .slice(0, words)
+        .join(" ")
+        .replace(/[\s.,;:–—-]+$/, "")}...`
+    : text;
 };
