@@ -1,47 +1,50 @@
-# 🚀 Getting Started with Create React App
+# IEEE CBIT Student Branch website
 
-This project was bootstrapped using [Create React App](https://github.com/facebook/create-react-app).
+The website of the IEEE Student Branch at Chaitanya Bharathi Institute of Technology, Hyderabad.
 
-## 📜 Available Scripts
+Live site: https://ieee-cbit-official.vercel.app
 
-Inside the project directory, you can run:
+It covers the branch, its eleven technical societies, the executive board, events and a photo
+gallery. A 3D scene made of small blocks sits behind the pages and changes shape as you scroll.
 
-### `npm start`
+## Run it locally
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+You need Node.js (tested with version 22).
 
-- The page reloads automatically on changes.
-- Lint errors (if any) will appear in the console.
+```
+npm install
+npm start
+```
 
-### `npm test`
+Then open http://localhost:3000. The local site uses the same events database as the live one, so
+events you add or delete while logged in change the live site too.
 
-Launches the test runner in watch mode.\
-More info: [Running Tests](https://facebook.github.io/create-react-app/docs/running-tests)
+| Command         | What it does                            |
+| --------------- | --------------------------------------- |
+| `npm start`     | Runs the site and reloads when you edit |
+| `npm test`      | Runs the tests                          |
+| `npm run build` | Builds the finished site into `build/`  |
 
-### `npm run build`
+## Updating content
 
-Builds the app for production to the `build/` folder.
+| To change                          | Edit                                            |
+| ---------------------------------- | ----------------------------------------------- |
+| Senior board, advisors, board year | `src/data/team.js`                              |
+| Societies and their boards         | `src/data/societies.js`                         |
+| Contact email, social links, map   | `src/data/site.js`                              |
+| Board and society head photos      | `public/images/2026/` (square, same file names) |
+| Events and their photos            | Log in on the site, then use Add Event          |
 
-- Optimized for best performance.
-- Minified and hashed filenames.
-- Ready for deployment.
+To show a LinkedIn link on someone's card, add `linkedin: "https://..."` to their entry.
 
-More info: [Production Build](https://facebook.github.io/create-react-app/docs/deployment)
+## Where things are
 
-### `npm run eject`
+- `src/pages`: one file per page
+- `src/components`: shared parts such as the menu, team cards, event list and footer
+- `src/world`: the 3D scene, scrolling and sound
+- `src/features` and `src/services`: login, events and the contact form
+- `src/index.css`: all styles
 
-⚠️ **Note: This is a one-way operation.** Once you `eject`, you can't go back!
+## Built with
 
-Use this only if you need full control over the configuration (Webpack, Babel, ESLint, etc).
-
-## 📘 Learn More
-
-- [CRA Documentation](https://facebook.github.io/create-react-app/docs/getting-started)
-- [React Docs](https://reactjs.org/)
-- [Code Splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-- [Analyzing Bundle Size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-- [Making a PWA](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-- [Advanced Configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-- [Deployment Guide](https://facebook.github.io/create-react-app/docs/deployment)
-- [Build Fails to Minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+React, Three.js, GSAP, Lenis and Supabase.

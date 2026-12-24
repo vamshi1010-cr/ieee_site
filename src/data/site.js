@@ -1,5 +1,5 @@
 export const JOIN_URL = "https://www.ieee.org/membership/join/index.html";
-export const CONTACT_EMAIL = "cbit_ieee@gmail.com";
+export const CONTACT_EMAIL = "ieeesb@cbit.ac.in";
 
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/ieee-cbit/mycompany/" },
