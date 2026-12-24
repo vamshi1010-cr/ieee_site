@@ -16,7 +16,7 @@ export const EXECUTIVE = [
     name: "K Vamshi Chandra Reddy",
     role: "Technical Head",
     image: "/images/2026/tech-head.jpg",
-    linkedin: "https://linkedin.com/in/vamshi-kohir",
+    linkedin: "https://www.linkedin.com/in/k-vamshi-chandra-reddy",
   },
   {
     name: "Vainavi Venkat",
