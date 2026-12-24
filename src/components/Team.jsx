@@ -23,13 +23,13 @@ export default function Team({ stop }) {
       const room = box.height - window.innerHeight;
       const at = clamp(-box.top / room, 0, 1) * (cards.length - 1);
       const width = cards[0].offsetWidth;
-      const step = window.innerWidth < 861 ? 0.86 : 0.8;
+      const step = window.innerWidth < 861 ? 0.98 : 1.06;
       cards.forEach((card, i) => {
         const offset = i - at;
         const far = Math.abs(offset);
-        const x = offset * width * step + Math.sign(offset) * Math.min(1, far) * width * 0.2;
+        const x = offset * width * step;
         const z = Math.max(0, far - 1) * 70 - Math.min(far, 1) * 160;
-        card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${clamp(-offset * 24, -68, 68)}deg) rotateZ(${clamp(velocity * 0.05, -4, 4)}deg)`;
+        card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${clamp(-offset * 14, -50, 50)}deg) rotateZ(${clamp(velocity * 0.03, -2, 2)}deg)`;
         card.style.zIndex = 20 - Math.round(far);
       });
       setActive(Math.round(at));

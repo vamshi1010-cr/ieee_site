@@ -46,6 +46,11 @@ export default function Footer({ stop, solid }) {
       </div>
       <div className="footer__end">
         <p>
+          IEEE Student Branch · CBIT Hyderabad. Official student branch of the Institute of
+          Electrical and Electronics Engineers (IEEE) — the world's largest technical professional
+          organisation.
+        </p>
+        <p>
           Advancing Technology for Humanity — IEEE Student Branch, Chaitanya Bharathi Institute of
           Technology, Hyderabad. Region 10 · Asia Pacific
         </p>

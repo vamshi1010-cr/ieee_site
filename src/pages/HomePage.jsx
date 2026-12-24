@@ -36,12 +36,6 @@ function Hero() {
           Join IEEE
         </a>
       </div>
-      <p className="hero__official">
-        <b>IEEE Student Branch · CBIT Hyderabad</b>
-        <br />
-        Official student branch of the Institute of Electrical and Electronics Engineers (IEEE) —
-        the world's largest technical professional organisation.
-      </p>
       <p className="hero__tip">Scroll to travel. Click to burst. Drag to spin.</p>
     </section>
   );
@@ -119,7 +113,9 @@ export default function HomePage() {
         return sum + Math.min(1, Math.max(0, (window.scrollY + height - top) / height));
       }, 0);
     };
-    world.followScroll(position);
+    /* Screens scrolled past the top of the last section. */
+    const overrun = () => Math.max(0, window.scrollY - tops[tops.length - 1]) / window.innerHeight;
+    world.followScroll(position, overrun);
     const stop = world.onFrame(() => {
       const i = Math.round(position()) - 2;
       setCurrent(SOCIETIES[i]?.abbr ?? null);

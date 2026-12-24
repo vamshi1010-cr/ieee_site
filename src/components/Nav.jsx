@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { JOIN_URL } from "../data/site";
+import { FiVolume2, FiVolumeX } from "react-icons/fi";
 import { sound } from "../world/sound";
 import { useUser } from "../features/authentication/useUser";
 import { useLogout } from "../features/authentication/useLogout";
@@ -9,7 +9,7 @@ import Menu from "./Menu";
 export default function Nav() {
   const { pathname } = useLocation();
   const { isAuthenticated } = useUser();
-  const { logout, isLoading } = useLogout();
+  const { logout } = useLogout();
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [onSheet, setOnSheet] = useState(false);
@@ -51,32 +51,18 @@ export default function Nav() {
         <Link to="/gallery" className="nav__wide">
           Gallery
         </Link>
-        <Link to="/#contact1" className="nav__wide">
-          Contact
-        </Link>
-        {isAuthenticated ? (
-          <>
-            <Link to="/add-event" className="nav__wide">
-              Add Event
-            </Link>
-            <button className="nav__wide nav__text" onClick={() => logout()} disabled={isLoading}>
-              Logout
-            </button>
-          </>
-        ) : (
-          <Link to="/login" className="nav__wide">
-            Login
+        {isAuthenticated && (
+          <Link to="/add-event" className="nav__wide">
+            Add Event
           </Link>
         )}
-        <a href={JOIN_URL} target="_blank" rel="noreferrer" className="nav__wide">
-          Join IEEE
-        </a>
         <button
-          className="btn btn--line"
-          aria-pressed={soundOn}
+          className="nav__sound"
+          aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
+          title={soundOn ? "Turn sound off" : "Turn sound on"}
           onClick={() => setSoundOn(sound.toggle())}
         >
-          Sound: {soundOn ? "on" : "off"}
+          {soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
         </button>
         <button className="btn nav__menu" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
           Menu

@@ -9,40 +9,26 @@ import Status from "./Status";
 
 const FIRST = 4;
 
-function EventRow({ event, index, onPeek, onDelete }) {
+function EventRow({ event, onPeek, onDelete }) {
   const [open, setOpen] = useState(false);
   const title = event.title.trim();
-  const copies = Math.max(1, Math.ceil(36 / title.length));
-  const half = Array.from({ length: copies }, (_, i) => <span key={i}>{title}</span>);
   const isLong = shorten(event.description) !== event.description;
-  const photo = photosOf(event)[0];
 
   return (
     <li className="ev">
-      <Link
-        to={`/events/${event.id}`}
-        className="ev__title"
-        aria-label={title}
-        onPointerEnter={(e) => e.pointerType === "mouse" && onPeek(photo)}
-        onPointerLeave={() => onPeek(null)}
-      >
-        <div
-          className="ev__track"
-          aria-hidden="true"
-          style={{
-            animationDuration: `${Math.max(16, title.length * copies * 0.55)}s`,
-            animationDirection: index % 2 ? "reverse" : "normal",
-          }}
+      <div className="ev__facts">
+        <time dateTime={event.date}>{formatDate(event.date)}</time>
+        <span>{event.conductedBy}</span>
+      </div>
+      <div>
+        <Link
+          to={`/events/${event.id}`}
+          className="ev__title"
+          onPointerEnter={(e) => e.pointerType === "mouse" && onPeek(photosOf(event)[0])}
+          onPointerLeave={() => onPeek(null)}
         >
-          <div>{half}</div>
-          <div>{half}</div>
-        </div>
-      </Link>
-      <div className="ev__info">
-        <div className="ev__facts">
-          <time dateTime={event.date}>{formatDate(event.date)}</time>
-          <span>{event.conductedBy}</span>
-        </div>
+          {title}
+        </Link>
         <p>
           {open ? event.description : shorten(event.description)}{" "}
           {isLong && (
@@ -51,12 +37,12 @@ function EventRow({ event, index, onPeek, onDelete }) {
             </button>
           )}
         </p>
-        <div className="ev__actions">
-          <Link to={`/events/${event.id}`} aria-label={`Learn more about ${title}`}>
-            Learn more
-          </Link>
-          {onDelete && <button onClick={() => onDelete(event)}>Delete</button>}
-        </div>
+      </div>
+      <div className="ev__actions">
+        <Link to={`/events/${event.id}`} aria-label={`Learn more about ${title}`}>
+          Learn more
+        </Link>
+        {onDelete && <button onClick={() => onDelete(event)}>Delete</button>}
       </div>
     </li>
   );
@@ -98,11 +84,10 @@ export default function EventList({ society }) {
   return (
     <>
       <ul className="events">
-        {(showAll ? list : list.slice(0, FIRST)).map((event, i) => (
+        {(showAll ? list : list.slice(0, FIRST)).map((event) => (
           <EventRow
             key={event.id}
             event={event}
-            index={i}
             onPeek={setPeek}
             onDelete={isAuthenticated ? confirmDelete : undefined}
           />

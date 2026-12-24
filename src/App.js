@@ -5,7 +5,6 @@ import { Toaster } from "react-hot-toast";
 import { SOCIETIES } from "./data/societies";
 import World from "./components/World";
 import Nav from "./components/Nav";
-import Cursor from "./components/Cursor";
 import ScrollManager from "./components/ScrollManager";
 import ProtectedRoute from "./components/ProtectedRoute";
 import HomePage from "./pages/HomePage";
@@ -51,7 +50,6 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
-        <Cursor />
       </BrowserRouter>
       <Toaster
         position="top-center"

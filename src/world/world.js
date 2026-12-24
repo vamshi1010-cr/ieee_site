@@ -17,6 +17,8 @@ const isPhone = () => window.innerWidth < 861;
 const parse = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const COLOURS = STOPS.map((s) => parse(s.bg));
 const MORPH_SECONDS = 1.25;
+/* How much of the 3D world fits in one screen height, at the depth the objects stand. */
+const SCREEN_HEIGHT = 2 * 7 * Math.tan((19 * Math.PI) / 180);
 
 /* [x, y, scale] of each object, on wide screens and on phones. */
 const WIDE = {
@@ -68,7 +70,6 @@ let raf = 0;
 let last = 0;
 let lastTarget = null;
 let lastBg = "";
-let lastSkew = "";
 
 function advance(dt, still) {
   const following = route.mode === "scroll" && preview === null;
@@ -109,10 +110,12 @@ function paint(a, b, f, ease) {
     document.documentElement.style.setProperty("--word", light ? "#00000012" : "#ffffff17");
   }
   words.forEach((word, i) => {
-    const offset = i === a ? -f : i === b ? 1 - f : null;
+    /* Words only sweep past during a change, so nothing sits behind the text at rest. */
+    const offset = f === 0 ? null : i === a ? -f : i === b ? 1 - f : null;
     word.style.visibility = offset === null ? "hidden" : "visible";
-    if (offset !== null)
-      word.style.transform = `translate(-50%,-50%) translate(${offset * 30}vw,${offset * 112}vh) rotate(${offset * 14}deg)`;
+    if (offset === null) return;
+    word.style.opacity = Math.min(1, 6 * f * (1 - f));
+    word.style.transform = `translate(-50%,-50%) translate(${offset * 30}vw,${offset * 112}vh) rotate(${offset * 14}deg)`;
   });
 }
 
@@ -138,16 +141,13 @@ function frame(now) {
   }
   paint(a, b, raw, ease);
 
-  const skew = `${clamp(velocity * 0.12, -9, 9).toFixed(1)}deg`;
-  if (skew !== lastSkew) {
-    lastSkew = skew;
-    document.documentElement.style.setProperty("--skew", skew);
-  }
   frameListeners.forEach((listener) => listener({ velocity, dt }));
 
   if (!renderer) return;
   const [pa, pb] = [placeOf(a), placeOf(b)];
   const goal = pa.map((v, i) => v + (pb[i] - v) * ease);
+  /* Past the last stop the object leaves with the page, so it never covers the links there. */
+  if (route.mode === "scroll" && preview === null) goal[1] += route.getOverrun() * SCREEN_HEIGHT;
   const glide = still ? 1 : 1 - Math.exp(-dt * 12);
   place = place ? place.map((v, i) => v + (goal[i] - v) * glide) : goal;
   spin.x += spin.vx;
@@ -247,8 +247,8 @@ export const world = {
       scroller.destroy();
     };
   },
-  followScroll(getPosition) {
-    route = { mode: "scroll", getPosition };
+  followScroll(getPosition, getOverrun) {
+    route = { mode: "scroll", getPosition, getOverrun };
     preview = null;
   },
   restAt(stop) {

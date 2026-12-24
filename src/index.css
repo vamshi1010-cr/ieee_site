@@ -3,7 +3,6 @@
   color-scheme: light;
   --bg: #00527f; /* page colour, updated by world.js */
   --word: #ffffff17; /* giant background word, updated by world.js */
-  --skew: 0deg; /* leans with scroll speed, updated by world.js */
   --ink: #0a1c28;
   --sun: #ffb81c;
   --blue: #00527f;
@@ -47,7 +46,7 @@ textarea,
 .sheet p,
 .sheet dd,
 .names,
-.ev__info p,
+.ev p,
 .footer__links a {
   user-select: text;
 }
@@ -142,37 +141,6 @@ main {
   will-change: transform;
 }
 
-.cursor {
-  position: fixed;
-  left: -22px;
-  top: -22px;
-  width: 44px;
-  height: 44px;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: difference;
-}
-.cursor::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
-}
-.cursor.is-on {
-  opacity: 1;
-}
-.cursor.is-link::before {
-  transform: scale(1.5);
-}
-@media (hover: none) {
-  .cursor {
-    display: none;
-  }
-}
-
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
@@ -225,6 +193,16 @@ html[data-tone="dark"] .btn.btn--line,
   align-items: center;
   gap: 22px;
   padding: 14px var(--gutter);
+}
+.nav__sound {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 22px;
 }
 /* A soft patch of page colour keeps headings from colliding with the links as they pass under. */
 .nav::before {
@@ -456,10 +434,6 @@ html[data-tone="dark"] .menu {
   margin: 26px 0;
   font-size: 18px;
 }
-.hero p.hero__official {
-  max-width: 36em;
-  font-size: 15px;
-}
 .hero p.hero__tip {
   position: absolute;
   bottom: 28px;
@@ -668,66 +642,45 @@ html .scene .btn {
 
 /* ---------- Event list ---------- */
 .ev {
+  display: grid;
+  grid-template-columns: 3fr 8fr auto;
+  gap: 12px 40px;
+  align-items: start;
+  padding: 34px var(--gutter) 38px;
   color: var(--ink);
   background: #ffa300;
-  border-bottom: 3px solid var(--ink);
+  border-top: 1px solid #0a1c2850;
 }
-.ev:first-child {
-  border-top: 3px solid var(--ink);
+.ev:last-child {
+  border-bottom: 1px solid #0a1c2850;
 }
 .ev__title {
   display: block;
-  padding: 12px 0;
-  overflow: hidden;
+  width: fit-content;
+  font-size: clamp(27px, 3.3vw, 60px);
+  font-weight: 850;
+  font-stretch: 84%;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   text-decoration: none;
-  outline-offset: -5px !important;
-  transition:
-    background 0.25s,
-    color 0.25s;
 }
 .ev__title:hover,
 .ev__title:focus-visible {
-  background: var(--ink);
-  color: #fff;
-}
-.ev__track {
-  display: flex;
-  width: max-content;
-  animation: slide 30s linear infinite;
-}
-.ev__track div {
-  display: flex;
-}
-.ev__track span {
-  padding-right: 0.4em;
-  font-size: clamp(50px, 8vw, 140px);
-  font-weight: 900;
-  font-stretch: 70%;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  transform: skewX(var(--skew));
-}
-@keyframes slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ev__info {
-  display: grid;
-  grid-template-columns: 3fr 6fr auto;
-  gap: 12px 40px;
-  align-items: start;
-  padding: 18px var(--gutter) 24px;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
 }
 .ev__facts {
-  font-weight: 700;
+  padding-top: 6px;
+  font-weight: 600;
 }
 .ev__facts span {
   display: block;
 }
-.ev__info p {
-  max-width: 46em;
+.ev p {
+  max-width: 44em;
+  margin-top: 14px;
 }
 .ev__more,
 .ev__actions button {
@@ -739,6 +692,7 @@ html .scene .btn {
   text-underline-offset: 3px;
 }
 .ev__actions {
+  padding-top: 6px;
   display: flex;
   gap: 20px;
 }
@@ -1286,12 +1240,6 @@ html .footer .btn {
     min-height: 44px;
     padding: 9px 16px;
   }
-  .rail {
-    right: 8px;
-  }
-  .rail a {
-    height: 26px;
-  }
   .hero {
     padding-bottom: 48svh;
   }
@@ -1342,8 +1290,12 @@ html .footer .btn {
   .happenings__intro p {
     margin-bottom: 44vh;
   }
-  .ev__info {
+  .ev {
     grid-template-columns: 1fr;
+    padding-block: 26px 30px;
+  }
+  .rail {
+    display: none;
   }
   .cover {
     min-height: 88svh;
@@ -1435,7 +1387,6 @@ html .footer .btn {
     animation: none !important;
     transition: none !important;
   }
-  .cursor,
   .peek {
     display: none;
   }
