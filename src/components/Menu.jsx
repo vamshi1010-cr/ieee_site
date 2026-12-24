@@ -34,7 +34,7 @@ export default function Menu({ open, onClose, isAuthenticated, onLogout }) {
       })),
       page("Home", "/", "globe"),
       page("About", "/#about", "logo"),
-      page("Senior Executive Board", "/#coreteam", "field"),
+      page("Core Committee", "/#coreteam", "field"),
       page("Events", "/#events", "trophy"),
       page("Gallery", "/gallery", "camera"),
       page("Contact Us", "/#contact1", "plane"),

@@ -47,7 +47,7 @@ export default function Team({ stop }) {
   if (flat)
     return (
       <section className="team team--flat" id="coreteam" data-stop={stop}>
-        <h2>Senior Executive Board {BOARD_YEAR}</h2>
+        <h2>Core Committee {BOARD_YEAR}</h2>
         <p>Meet the student leaders driving IEEE CBIT forward this year.</p>
         <div className="people">
           {EXECUTIVE.map((person) => (
@@ -66,10 +66,10 @@ export default function Team({ stop }) {
   return (
     <section className="team" id="coreteam" data-stop={stop} ref={section}>
       <div className="team__stage">
-        <h2>Senior Executive Board {BOARD_YEAR}</h2>
+        <h2>Core Committee {BOARD_YEAR}</h2>
         <p className="team__note">
           Meet the student leaders driving IEEE CBIT forward this year.
-          <b>{active >= EXECUTIVE.length ? "Senior Advisors" : `Executive Board ${BOARD_YEAR}`}</b>
+          <b>{active >= EXECUTIVE.length ? "Senior Advisors" : "Core Committee"}</b>
         </p>
         <div className="team__ring" ref={ring}>
           {EVERYONE.map((person, i) => (

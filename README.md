@@ -4,7 +4,7 @@ The website of the IEEE Student Branch at Chaitanya Bharathi Institute of Techno
 
 Live site: https://ieee-cbit-official.vercel.app
 
-It covers the branch, its eleven technical societies, the executive board, events and a photo
+It covers the branch, its eleven technical societies, the core committee, events and a photo
 gallery. A 3D scene made of small blocks sits behind the pages and changes shape as you scroll.
 
 ## Run it locally
@@ -27,13 +27,13 @@ events you add or delete while logged in change the live site too.
 
 ## Updating content
 
-| To change                          | Edit                                            |
-| ---------------------------------- | ----------------------------------------------- |
-| Senior board, advisors, board year | `src/data/team.js`                              |
-| Societies and their boards         | `src/data/societies.js`                         |
-| Contact email, social links, map   | `src/data/site.js`                              |
-| Board and society head photos      | `public/images/2026/` (square, same file names) |
-| Events and their photos            | Log in on the site, then use Add Event          |
+| To change                        | Edit                                            |
+| -------------------------------- | ----------------------------------------------- |
+| Core committee, advisors, year   | `src/data/team.js`                              |
+| Societies and their boards       | `src/data/societies.js`                         |
+| Contact email, social links, map | `src/data/site.js`                              |
+| Board and society head photos    | `public/images/2026/` (square, same file names) |
+| Events and their photos          | Log in on the site, then use Add Event          |
 
 To show a LinkedIn link on someone's card, add `linkedin: "https://..."` to their entry.
 

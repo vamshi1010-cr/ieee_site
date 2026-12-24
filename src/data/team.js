@@ -1,4 +1,4 @@
-/* Senior Executive Board. Photos live in public/images/2026. Add `linkedin` to show a profile link. */
+/* Core Committee. Photos live in public/images/2026. Add `linkedin` to show a profile link. */
 export const BOARD_YEAR = "2026-27";
 
 export const EXECUTIVE = [
