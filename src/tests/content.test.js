@@ -52,9 +52,10 @@ test("event fields are formatted", () => {
   expect(shorten("one two, three", 2)).toBe("one two...");
 });
 
-test("contact form accepts only the two allowed domains", () => {
+test("contact form accepts only the allowed domains", () => {
   expect(isAllowedEmail("a@gmail.com")).toBe(true);
   expect(isAllowedEmail("a@CBIT.org.in ")).toBe(true);
+  expect(isAllowedEmail("a@cbit.ac.in")).toBe(true);
   expect(isAllowedEmail("a@gmail.com.evil.io")).toBe(false);
   expect(isAllowedEmail("gmail.com")).toBe(false);
   expect(mailtoLink({ name: "A&B", email: "a@gmail.com", message: "hi" })).toContain("A%26B");

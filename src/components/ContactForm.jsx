@@ -16,7 +16,10 @@ export default function ContactForm() {
   const submit = (e) => {
     e.preventDefault();
     if (!isAllowedEmail(form.email)) {
-      setNote({ error: true, text: "Please use an email with gmail.com or cbit.org.in domain" });
+      setNote({
+        error: true,
+        text: "Please use a gmail.com, cbit.org.in or cbit.ac.in email address",
+      });
       return;
     }
     window.location.href = mailtoLink(form);
@@ -40,7 +43,7 @@ export default function ContactForm() {
           placeholder="your.email@domain.com"
           aria-describedby="contact-hint"
         />
-        <small id="contact-hint">Please use gmail.com or cbit.org.in email domains</small>
+        <small id="contact-hint">Please use a gmail.com, cbit.org.in or cbit.ac.in address</small>
       </label>
       <label htmlFor="contact-message">
         Message

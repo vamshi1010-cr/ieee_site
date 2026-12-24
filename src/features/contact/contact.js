@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL } from "../../data/site";
 
-const ALLOWED_DOMAINS = ["gmail.com", "cbit.org.in"];
+const ALLOWED_DOMAINS = ["gmail.com", "cbit.org.in", "cbit.ac.in"];
 
 export const isAllowedEmail = (email) =>
   ALLOWED_DOMAINS.includes(email.trim().toLowerCase().split("@")[1]);
