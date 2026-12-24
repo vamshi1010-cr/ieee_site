@@ -83,7 +83,7 @@ export default function EventList({ society }) {
 
   return (
     <>
-      <ul className="events">
+      <ul className="events" data-cover>
         {(showAll ? list : list.slice(0, FIRST)).map((event) => (
           <EventRow
             key={event.id}

@@ -52,7 +52,7 @@ const placeOf = (stop) => {
   return [x * spread, y, scale * clamp(spread, 0.8, 1)];
 };
 
-const mouse = { x: 0, y: 0, active: false };
+const mouse = { x: 0, y: 0, active: false, moved: false };
 const spin = { x: 0, y: 0, vx: 0, vy: 0 };
 const frameListeners = new Set();
 let route = { mode: "fixed", stop: 0 };
@@ -70,6 +70,19 @@ let raf = 0;
 let last = 0;
 let lastTarget = null;
 let lastBg = "";
+let background = null;
+let nav = null;
+let ticks = 0;
+let covered = false;
+let resting = -3;
+let owed = 0;
+
+/* True while an opaque part of the page fills the screen, so the 3D behind it cannot be seen. */
+const isCovered = () =>
+  [...document.querySelectorAll("[data-cover]")].some((el) => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return top < -60 && bottom > window.innerHeight;
+  });
 
 function advance(dt, still) {
   const following = route.mode === "scroll" && preview === null;
@@ -106,8 +119,11 @@ function paint(a, b, f, ease) {
   if (bg !== lastBg) {
     lastBg = bg;
     const light = (rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11) / 255 > 0.52;
-    document.documentElement.style.setProperty("--bg", bg);
-    document.documentElement.style.setProperty("--word", light ? "#00000012" : "#ffffff17");
+    /* Set only where it is needed. On the root element it would restyle the whole page. */
+    background.style.backgroundColor = bg;
+    background.style.color = light ? "#00000012" : "#ffffff17";
+    nav ??= document.querySelector(".nav");
+    nav?.style.setProperty("--bg", bg);
   }
   words.forEach((word, i) => {
     /* Words only sweep past during a change, so nothing sits behind the text at rest. */
@@ -138,17 +154,29 @@ function frame(now) {
     sound.note(current);
     document.documentElement.dataset.tone = STOPS[current].tone;
     document.documentElement.dataset.stop = STOPS[current].key;
+    document.body.style.backgroundColor = STOPS[current].bg;
   }
   paint(a, b, raw, ease);
 
   frameListeners.forEach((listener) => listener({ velocity, dt }));
 
   if (!renderer) return;
+  if (ticks++ % 10 === 0) covered = preview === null && isCovered();
+  if (covered) return;
+  renderer.pace(dt);
+  /* When nothing is going on, every second frame is plenty for the slow sway. */
+  const busy = morph || press || mouse.moved || raw > 0 || Math.abs(velocity) > 0.05;
+  mouse.moved = false;
+  resting = busy ? 0 : resting + dt;
+  owed += dt;
+  if (resting > 1.5 && ticks % 2) return;
+  const step = Math.min(0.05, owed);
+  owed = 0;
   const [pa, pb] = [placeOf(a), placeOf(b)];
   const goal = pa.map((v, i) => v + (pb[i] - v) * ease);
   /* Past the last stop the object leaves with the page, so it never covers the links there. */
   if (route.mode === "scroll" && preview === null) goal[1] += route.getOverrun() * SCREEN_HEIGHT;
-  const glide = still ? 1 : 1 - Math.exp(-dt * 12);
+  const glide = still ? 1 : 1 - Math.exp(-step * 12);
   place = place ? place.map((v, i) => v + (goal[i] - v) * glide) : goal;
   spin.x += spin.vx;
   spin.y += spin.vy;
@@ -167,13 +195,14 @@ function frame(now) {
     spin,
     mouse,
     velocity: clamp(velocity * 0.012, -1.2, 1.2),
-    dt: still ? 0 : dt,
+    dt: still ? 0 : step,
   });
 }
 
 function onPointerMove(e) {
   mouse.active = e.pointerType === "mouse";
   if (!mouse.active) return;
+  mouse.moved = true;
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = 1 - (e.clientY / window.innerHeight) * 2;
   if (press) {
@@ -217,6 +246,7 @@ export const world = {
   mount(canvas, wordElements) {
     let cancelled = false;
     words = wordElements;
+    background = canvas.parentElement;
     scroller.start();
     LISTENERS.forEach(([target, type, fn]) => target.addEventListener(type, fn));
     last = performance.now();

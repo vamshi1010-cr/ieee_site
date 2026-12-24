@@ -23,6 +23,7 @@ export default function Portrait({ person, className = "", ...rest }) {
           width="400"
           height="400"
           draggable="false"
+          decoding="async"
           onError={() => setFailed(true)}
         />
       )}

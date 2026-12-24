@@ -43,8 +43,8 @@ function Hero() {
 
 function About() {
   const heading = useReveal();
-  const first = useReveal("words");
-  const second = useReveal("words");
+  const first = useReveal("block");
+  const second = useReveal("block");
   return (
     <section className="about" id="about" data-stop="1">
       <h2 ref={heading}>What is IEEE CBIT?</h2>
@@ -108,9 +108,10 @@ export default function HomePage() {
 
     const position = () => {
       const height = window.innerHeight;
+      const bottom = window.scrollY + height;
       return tops.reduce((sum, top, i) => {
         if (i === 0) return 0;
-        return sum + Math.min(1, Math.max(0, (window.scrollY + height - top) / height));
+        return sum + Math.min(1, Math.max(0, (bottom - top) / height));
       }, 0);
     };
     /* Screens scrolled past the top of the last section. */

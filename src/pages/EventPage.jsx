@@ -44,7 +44,7 @@ export default function EventPage() {
           All events
         </Link>
       </header>
-      <div className="sheet">
+      <div className="sheet" data-cover>
         <dl className="facts">
           {facts.map(([label, value]) => (
             <div key={label}>

@@ -26,7 +26,7 @@ export default function SocietyPage({ society }) {
           All societies
         </Link>
       </header>
-      <div className="sheet">
+      <div className="sheet" data-cover>
         <section className="intro">
           <p>{society.description}</p>
           <img src={society.poster} alt={`${society.name} logo`} loading="lazy" />

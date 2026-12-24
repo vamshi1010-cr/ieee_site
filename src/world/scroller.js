@@ -27,10 +27,10 @@ export const scroller = {
   /* Opening a dialog must not leave the page scrolling behind it. */
   lock: () => lenis?.stop(),
   unlock: () => lenis?.start(),
-  to(target, immediate = false) {
+  to(target, immediate = false, duration = 1.8) {
     if (lenis) {
       lenis.resize();
-      lenis.scrollTo(target, { immediate, force: true, duration: 1.8 });
+      lenis.scrollTo(target, { immediate, force: true, duration });
     } else if (typeof target === "number") window.scrollTo(0, target);
     else target.scrollIntoView();
   },

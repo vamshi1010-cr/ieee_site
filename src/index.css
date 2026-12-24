@@ -2,7 +2,6 @@
 :root {
   color-scheme: light;
   --bg: #00527f; /* page colour, updated by world.js */
-  --word: #ffffff17; /* giant background word, updated by world.js */
   --ink: #0a1c28;
   --sun: #ffb81c;
   --blue: #00527f;
@@ -132,7 +131,6 @@ main {
   left: 50%;
   top: 50%;
   visibility: hidden;
-  color: var(--word);
   font-weight: 900;
   font-stretch: 125%;
   letter-spacing: -0.06em;
@@ -210,15 +208,14 @@ html[data-tone="dark"] .btn.btn--line,
   position: absolute;
   inset: 0 0 -26px;
   z-index: -1;
-  background: var(--bg);
-  mask-image: linear-gradient(#000 68%, transparent);
+  background: linear-gradient(var(--bg) 68%, transparent);
   pointer-events: none;
 }
 .nav--sheet {
   color: var(--ink);
 }
 .nav--sheet::before {
-  background: #fff;
+  background: linear-gradient(#fff 68%, #fff0);
 }
 html .nav--sheet .nav__menu {
   background: var(--ink);
@@ -500,6 +497,8 @@ html .scene .btn {
   height: 100svh;
   overflow: hidden;
   perspective: 1100px;
+  /* The browser handles vertical swipes, Team.jsx the sideways ones. */
+  touch-action: pan-y pinch-zoom;
 }
 .team h2 {
   position: absolute;
@@ -1271,6 +1270,9 @@ html .footer .btn {
   .scene h3 {
     max-width: none;
     font-size: clamp(25px, 8.2vw, 56px);
+  }
+  .world b {
+    display: none;
   }
   .team {
     height: 600vh;

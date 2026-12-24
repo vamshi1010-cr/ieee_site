@@ -74,34 +74,34 @@ function sample(parts, N, pal, o = {}) {
       a = 1 - a;
       b = 1 - b;
     }
-    const v = t[0]
-      .clone()
-      .addScaledVector(t[1].clone().sub(t[0]), a)
-      .addScaledVector(t[2].clone().sub(t[0]), b);
-    P.set([v.x * scale + (o.x || 0), v.y * scale + (o.y || 0), v.z * scale], i * 3);
+    const [t0, t1, t2] = t;
+    const c = 1 - a - b;
+    P[i * 3] = (t0.x * c + t1.x * a + t2.x * b) * scale + (o.x || 0);
+    P[i * 3 + 1] = (t0.y * c + t1.y * a + t2.y * b) * scale + (o.y || 0);
+    P[i * 3 + 2] = (t0.z * c + t1.z * a + t2.z * b) * scale;
     C.set(pal[p.c || 0], i * 3);
     Z[i] = size * (0.88 + Math.random() * 0.24);
     Q[i] = p.sp || 0;
   }
   return shuffle({ P, C, Z, Q, hub: o.hub || [0, 0], wave: 0, tilt: o.tilt || [0.15, -0.45] });
 }
-function shuffle(s) {
+/* Blocks before `keep` stay at the front, so they are drawn even at the lowest detail. */
+function shuffle(s, keep = 0) {
   const n = s.Z.length;
-  for (let i = n - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    for (const [a, w] of [
-      [s.P, 3],
-      [s.C, 3],
-      [s.Z, 1],
-      [s.Q, 1],
-    ])
-      for (let k = 0; k < w; k++) {
-        const x = a[i * w + k];
-        a[i * w + k] = a[j * w + k];
-        a[j * w + k] = x;
-      }
+  const order = new Uint32Array(n).map((_, i) => i);
+  for (let i = n - 1; i > keep; i--) {
+    const j = keep + Math.floor(Math.random() * (i + 1 - keep));
+    const x = order[i];
+    order[i] = order[j];
+    order[j] = x;
   }
-  return s;
+  const arrange = (from, width) => {
+    const to = new Float32Array(from.length);
+    for (let i = 0; i < n; i++)
+      for (let k = 0; k < width; k++) to[i * width + k] = from[order[i] * width + k];
+    return to;
+  };
+  return { ...s, P: arrange(s.P, 3), C: arrange(s.C, 3), Z: arrange(s.Z, 1), Q: arrange(s.Q, 1) };
 }
 const free = (N, f, o) => {
   const s = {
@@ -121,7 +121,7 @@ const free = (N, f, o) => {
     s.Z[i] = z;
     s.Q[i] = q || 0;
   }
-  return shuffle(s);
+  return shuffle(s, s.keep);
 };
 const M = {
   AESS: () => [
@@ -523,14 +523,15 @@ export function makeShape(key, N, colours) {
   if (key === "logo") {
     const colours = LOGO.colours.map(rgb);
     const jitter = (size) => (Math.random() - 0.5) * size;
-    /* The lettering gets its own share of smaller blocks in a thin layer, so it stays readable. */
-    const letters = Math.round(N * 0.3);
+    /* The lettering has its own small blocks in a thin layer, always drawn and never enlarged
+       (a negative size tells the shader so), which keeps it readable at every level of detail. */
+    const letters = LOGO.letters.length * (N < 10000 ? 1 : 2);
     return free(
       N,
       (i) => {
         if (i < letters) {
           const [x, y] = LOGO.letters[i % LOGO.letters.length];
-          return [[x, y, jitter(0.07)], colours[1], 0.021];
+          return [[x, y, jitter(0.07)], colours[1], -0.021];
         }
         const [x, y, c] =
           LOGO.emblem[Math.floor(((i - letters) * LOGO.emblem.length) / (N - letters))];
@@ -540,7 +541,7 @@ export function makeShape(key, N, colours) {
           (N < 10000 ? 0.023 : 0.0205) + Math.random() * 0.004,
         ];
       },
-      { tilt: [0.03, -0.22] }
+      { tilt: [0.03, -0.22], keep: letters }
     );
   }
   if (key === "field")

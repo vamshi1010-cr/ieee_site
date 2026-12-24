@@ -68,7 +68,7 @@ export default function GalleryPage() {
             : "Tap one to look closer."}
         </p>
       </header>
-      <div className="sheet sheet--gallery">
+      <div className="sheet sheet--gallery" data-cover>
         {isLoading && <Status>Loading photos...</Status>}
         {error && <Status onRetry={refetch}>We couldn't load the photos.</Status>}
         {!isLoading && !error && photos.length === 0 && <Status>No photos here yet.</Status>}

@@ -24,6 +24,11 @@ test("every society has a full board and unique address", () => {
   });
 });
 
+test("societies are in alphabetical order", () => {
+  const names = SOCIETIES.map((s) => s.name);
+  expect(names).toEqual([...names].sort());
+});
+
 test("every photo named in the data exists", () => {
   const people = [...EXECUTIVE, ...ADVISORS, ...SOCIETIES.flatMap((s) => s.leadership)];
   const missing = [...people.map((p) => p.image), ...SOCIETIES.map((s) => s.poster)].filter(
